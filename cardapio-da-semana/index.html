@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6b4f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Cardápio da Semana</title>
+<style>
+  :root{
+    --bg:#f6f3ee; --card:#fff; --ink:#2a2622; --muted:#7a7068; --line:#e7e0d6;
+    --brand:#2f6b4f; --brand-2:#e9f2ec; --warn:#b4452f; --gold:#c98a1b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45}
+  header{background:var(--brand);color:#fff;padding:18px 16px 12px;position:sticky;top:0;z-index:5}
+  header h1{margin:0;font-size:20px}
+  header p{margin:2px 0 0;opacity:.85;font-size:13px}
+  nav{display:flex;gap:4px;overflow-x:auto;margin-top:12px}
+  nav button{flex:1;border:0;background:rgba(255,255,255,.14);color:#fff;padding:8px 10px;border-radius:999px;font-size:14px;white-space:nowrap;cursor:pointer}
+  nav button.on{background:#fff;color:var(--brand);font-weight:600}
+  main{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+  section{display:none} section.on{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  h2{font-size:17px;margin:4px 0 10px}
+  h3{font-size:16px;margin:0}
+  .muted{color:var(--muted);font-size:13px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{border:0;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer;background:var(--brand-2);color:var(--brand);font-weight:600}
+  .btn.main{background:var(--brand);color:#fff;width:100%;padding:14px;font-size:17px}
+  .btn.sm{padding:6px 10px;font-size:13px}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500}
+  .btn.danger{background:#fbe9e5;color:var(--warn)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;user-select:none}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .pick{border-left:5px solid var(--brand)}
+  .pick .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--brand-2);color:var(--brand);margin-right:4px}
+  details summary{cursor:pointer;color:var(--brand);font-weight:600;margin-top:8px}
+  ul.ing{padding-left:18px;margin:6px 0} ol{padding-left:20px;margin:6px 0}
+  .list-sec h3{font-size:15px;margin:14px 0 6px}
+  label.item{display:flex;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px dashed var(--line);cursor:pointer}
+  label.item input{width:20px;height:20px;accent-color:var(--brand)}
+  label.item.done span{text-decoration:line-through;color:var(--muted)}
+  label.item small{color:var(--muted);margin-left:auto;white-space:nowrap}
+  input[type=text],input[type=date],input[type=number],select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
+  textarea{min-height:90px}
+  .hist{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);gap:8px}
+  .recipe-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:8px}
+  .icon{border:0;background:none;font-size:20px;cursor:pointer;padding:2px 4px;opacity:.35}
+  .icon.on{opacity:1}
+  .empty{text-align:center;color:var(--muted);padding:24px 8px}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+  .toast.on{opacity:.95}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media (max-width:420px){ nav button{font-size:13px;padding:8px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍲 Cardápio da Semana</h1>
+  <p>Sorteio de receitas para 2 pessoas, rendendo 2 dias — já com a lista de compras.</p>
+  <nav id="tabs">
+    <button data-t="sortear" class="on">🎲 Sortear</button>
+    <button data-t="lista">🛒 Lista</button>
+    <button data-t="historico">📅 Histórico</button>
+    <button data-t="receitas">📖 Receitas</button>
+    <button data-t="ajustes">⚙️ Ajustes</button>
+  </nav>
+</header>
+
+<main>
+<!-- SORTEAR -->
+<section id="sortear" class="on">
+  <div class="card">
+    <h2>Quantos pratos sortear?</h2>
+    <div class="chips" id="qtd"></div>
+    <h2 style="margin-top:14px">Tipos de prato</h2>
+    <div class="chips" id="cats"></div>
+    <p class="muted" style="margin-bottom:12px">Pratos feitos recentemente ficam de fora e o sorteio evita repetir o mesmo tipo de proteína.</p>
+    <button class="btn main" id="btnSortear">🎲 Sortear cardápio</button>
+  </div>
+  <div id="picks"></div>
+</section>
+
+<!-- LISTA -->
+<section id="lista">
+  <div class="card">
+    <h2>Lista de compras</h2>
+    <p class="muted" id="listaDe"></p>
+    <label class="row" style="margin:8px 0;flex-wrap:nowrap"><input type="checkbox" id="hidePantry" style="width:20px;height:20px;flex:none"> Esconder itens de despensa (sal, azeite, temperos…)</label>
+    <div class="row">
+      <button class="btn sm" id="btnWhats">📲 Enviar no WhatsApp</button>
+      <button class="btn sm ghost" id="btnCopy">📋 Copiar</button>
+      <button class="btn sm ghost" id="btnUncheck">↺ Desmarcar tudo</button>
+    </div>
+  </div>
+  <div class="card list-sec" id="listBody"></div>
+</section>
+
+<!-- HISTORICO -->
+<section id="historico">
+  <div class="card">
+    <h2>O que foi feito?</h2>
+    <p class="muted">Registre o que a cozinheira fez. Isso tira o prato do sorteio por um tempo.</p>
+    <div class="grid2" style="margin:8px 0">
+      <input type="date" id="hDate">
+      <select id="hRecipe"></select>
+    </div>
+    <input type="text" id="hText" placeholder="Ou digite o que foi feito (ex.: estrogonofe de frango)" style="display:none;margin-bottom:8px">
+    <button class="btn main" id="btnAddHist">Registrar</button>
+  </div>
+  <div class="card"><h2>Últimos registros</h2><div id="histList"></div></div>
+</section>
+
+<!-- RECEITAS -->
+<section id="receitas">
+  <div class="card">
+    <input type="text" id="search" placeholder="Buscar receita ou ingrediente…">
+    <p class="muted" style="margin:8px 0 0">⭐ favorita (aparece mais no sorteio) · 🚫 não queremos (nunca sorteia)</p>
+    <div id="recipeList"></div>
+  </div>
+  <div class="card">
+    <details>
+      <summary>➕ Adicionar receita nossa</summary>
+      <div style="margin-top:10px;display:grid;gap:8px">
+        <input type="text" id="cName" placeholder="Nome do prato">
+        <select id="cCat"></select>
+        <textarea id="cIng" placeholder="Ingredientes, um por linha. Ex.:&#10;500 g carne moída&#10;2 un tomate&#10;1 lata milho&#10;sal"></textarea>
+        <textarea id="cPrep" placeholder="Modo de preparo (um passo por linha) — opcional"></textarea>
+        <button class="btn" id="btnAddRecipe">Salvar receita</button>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- AJUSTES -->
+<section id="ajustes">
+  <div class="card">
+    <h2>Restrições</h2>
+    <p class="muted">Receitas com algum destes ingredientes nunca são sorteadas (separe por vírgula).</p>
+    <textarea id="avoid"></textarea>
+    <h2 style="margin-top:14px">Evitar repetição</h2>
+    <p class="muted">Um prato feito não volta ao sorteio antes de quantos dias?</p>
+    <input type="number" id="cooldown" min="0" max="180">
+    <button class="btn" style="margin-top:10px" id="btnSaveSettings">Salvar ajustes</button>
+  </div>
+  <div class="card">
+    <h2>Backup / passar para outro celular</h2>
+    <p class="muted">Os dados ficam salvos neste navegador. Para levar o histórico e as receitas para outro aparelho, exporte aqui e importe lá.</p>
+    <div class="row">
+      <button class="btn" id="btnExport">⬇️ Exportar dados</button>
+      <label class="btn ghost">⬆️ Importar<input type="file" id="fileImport" accept="application/json" hidden></label>
+    </div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== RECEITAS =====================
+   Quantidades pensadas para 2 pessoas, rendendo 2 dias (~4 porções).
+   Ingrediente: [nome, quantidade, unidade, seção]
+   Seções: h=hortifruti, a=açougue/peixaria, l=frios/laticínios/ovos, m=mercearia, d=despensa
+   Nenhuma receita leva molho branco, creme de leite, requeijão ou catupiry. */
+const CATS = {frango:'🐔 Frango', carne:'🐄 Carne', porco:'🐖 Porco', peixe:'🐟 Peixe', veg:'🥦 Vegetariano', nossa:'🏠 Nossas'};
+const SEC = {h:'🥬 Hortifruti', a:'🥩 Açougue e peixaria', l:'🧀 Frios, laticínios e ovos', m:'🛒 Mercearia', d:'🧂 Despensa (confira se já tem)'};
+const SAL=['Sal',null,'','d'], AZ=['Azeite',null,'','d'], OLEO=['Óleo',null,'','d'], PIM=['Pimenta-do-reino',null,'','d'];
+const ARROZ=['Arroz',300,'g','m'];
+
+const RECIPES = [
+{id:'frango-assado',n:'Frango assado com batatas e legumes',c:'frango',t:'1h15',
+ i:[['Coxa e sobrecoxa de frango',1000,'g','a'],['Batata',500,'g','h'],['Cenoura',2,'un','h'],['Cebola',2,'un','h'],['Alho',4,'dente','h'],['Limão',1,'un','h'],['Alecrim',1,'maço','h'],['Páprica',null,'','d'],AZ,SAL,ARROZ],
+ p:['Tempere o frango com alho amassado, limão, páprica, sal e azeite (de preferência 1h antes).','Corte batata, cenoura e cebola em pedaços grandes.','Monte tudo na assadeira com o alecrim, cubra com papel-alumínio e asse a 200°C por 40 min.','Retire o papel e deixe dourar mais 25–30 min.','Sirva com arroz.']},
+{id:'galinhada',n:'Galinhada',c:'frango',t:'50 min',
+ i:[['Sobrecoxa de frango',800,'g','a'],['Arroz',350,'g','m'],['Pimentão vermelho',1,'un','h'],['Tomate',2,'un','h'],['Cebola',1,'un','h'],['Alho',3,'dente','h'],['Cheiro-verde',1,'maço','h'],['Ervilha',1,'lata','m'],['Açafrão-da-terra (cúrcuma)',null,'','d'],OLEO,SAL],
+ p:['Doure bem o frango temperado com alho e sal.','Junte cebola, pimentão e tomate e refogue.','Acrescente o arroz e o açafrão, mexa e cubra com água quente (2x o volume do arroz).','Cozinhe tampado até secar; finalize com ervilha e cheiro-verde.']},
+{id:'frango-xadrez',n:'Frango xadrez',c:'frango',t:'35 min',
+ i:[['Peito de frango',600,'g','a'],['Pimentão vermelho',1,'un','h'],['Pimentão verde',1,'un','h'],['Cebola',2,'un','h'],['Gengibre',1,'un','h'],['Alho',2,'dente','h'],['Amendoim torrado sem casca',80,'g','m'],['Shoyu',1,'un','m'],['Amido de milho',1,'pct','m'],OLEO,ARROZ],
+ p:['Corte frango, pimentões e cebola em cubos.','Doure o frango em fogo alto, aos poucos. Reserve.','Salteie os legumes com alho e gengibre ralado, mantendo crocantes.','Volte o frango, junte shoyu e 1 colher de amido dissolvida em 1 xícara de água até engrossar.','Finalize com amendoim e sirva com arroz.']},
+{id:'arroz-forno-frango',n:'Arroz de forno com frango (sem molho branco)',c:'frango',t:'50 min',
+ i:[['Peito de frango',500,'g','a'],['Arroz',300,'g','m'],['Milho',1,'lata','m'],['Ervilha',1,'lata','m'],['Tomate',2,'un','h'],['Cebola',1,'un','h'],['Alho',2,'dente','h'],['Cheiro-verde',1,'maço','h'],['Muçarela ralada',150,'g','l'],['Passata de tomate',1,'un','m'],OLEO,SAL],
+ p:['Cozinhe o arroz normalmente.','Cozinhe e desfie o frango; refogue com cebola, alho, tomate e passata.','Misture o frango ao arroz com milho, ervilha e cheiro-verde.','Coloque em refratário, cubra com muçarela e gratine a 200°C por 15 min.']},
+{id:'frango-quiabo',n:'Frango com quiabo e angu',c:'frango',t:'1h',
+ i:[['Sobrecoxa de frango',800,'g','a'],['Quiabo',300,'g','h'],['Tomate',2,'un','h'],['Cebola',1,'un','h'],['Alho',3,'dente','h'],['Cheiro-verde',1,'maço','h'],['Fubá',200,'g','m'],['Limão',1,'un','h'],OLEO,SAL],
+ p:['Doure o frango temperado; junte cebola, alho e tomate e cozinhe com um pouco de água por 30 min.','Corte o quiabo, refogue separado com gotas de limão até perder a baba e junte ao frango.','Angu: dissolva o fubá em 1 L de água fria com sal e cozinhe mexendo por 15 min.','Finalize com cheiro-verde.']},
+{id:'escondidinho-frango',n:'Escondidinho de frango com batata-doce',c:'frango',t:'1h',
+ i:[['Peito de frango',600,'g','a'],['Batata-doce',800,'g','h'],['Tomate',2,'un','h'],['Cebola',1,'un','h'],['Alho',2,'dente','h'],['Cheiro-verde',1,'maço','h'],['Manteiga',50,'g','l'],['Muçarela ralada',100,'g','l'],SAL],
+ p:['Cozinhe e desfie o frango; refogue com cebola, alho e tomate.','Cozinhe a batata-doce e amasse com manteiga e sal (sem creme de leite).','Monte: frango embaixo, purê por cima, muçarela.','Gratine a 200°C por 20 min.']},
+{id:'frango-parmegiana',n:'Frango à parmegiana com arroz',c:'frango',t:'50 min',
+ i:[['Filé de peito de frango',600,'g','a'],['Ovos',2,'un','l'],['Farinha de rosca',200,'g','m'],['Farinha de trigo',100,'g','m'],['Passata de tomate',1,'un','m'],['Muçarela fatiada',200,'g','l'],['Queijo parmesão ralado',50,'g','l'],['Alho',2,'dente','h'],OLEO,SAL,ARROZ],
+ p:['Tempere os filés, passe na farinha de trigo, no ovo e na farinha de rosca.','Frite ou asse (200°C, 25 min, virando na metade).','Aqueça a passata com alho. Cubra os filés com molho, muçarela e parmesão.','Gratine e sirva com arroz.']},
+{id:'yakisoba',n:'Yakisoba de frango e legumes',c:'frango',t:'40 min',
+ i:[['Macarrão para yakisoba',400,'g','m'],['Peito de frango',400,'g','a'],['Brócolis',1,'un','h'],['Cenoura',1,'un','h'],['Repolho',1,'un','h'],['Cebola',1,'un','h'],['Shoyu',1,'un','m'],['Amido de milho',1,'pct','m'],['Gengibre',1,'un','h'],OLEO],
+ p:['Cozinhe o macarrão e reserve.','Doure o frango em tiras; junte os legumes em ordem de dureza (cenoura, brócolis, repolho).','Molho: shoyu + 1 colher de amido + 1 xícara de água + gengibre; engrosse na panela.','Misture o macarrão e sirva. (Guarde molho e macarrão juntos — rende bem no dia seguinte.)']},
+{id:'frango-fit',n:'Frango grelhado com batata-doce e brócolis',c:'frango',t:'40 min',
+ i:[['Peito de frango',700,'g','a'],['Batata-doce',600,'g','h'],['Brócolis',1,'un','h'],['Limão',1,'un','h'],['Alho',3,'dente','h'],['Páprica',null,'','d'],AZ,SAL],
+ p:['Tempere o frango com limão, alho, páprica e sal.','Asse a batata-doce em cubos com azeite a 200°C por 30 min.','Grelhe o frango e cozinhe o brócolis no vapor por 5 min.','Porcione em potes — ótimo para marmita.']},
+{id:'torta-frango',n:'Torta de frango de liquidificador',c:'frango',t:'1h',
+ i:[['Peito de frango',500,'g','a'],['Ovos',3,'un','l'],['Leite',300,'ml','l'],['Farinha de trigo',200,'g','m'],['Fermento em pó',1,'pct','m'],['Milho',1,'lata','m'],['Tomate',2,'un','h'],['Cebola',1,'un','h'],['Cheiro-verde',1,'maço','h'],['Queijo parmesão ralado',50,'g','l'],OLEO,SAL],
+ p:['Recheio: frango cozido e desfiado refogado com cebola, tomate, milho e cheiro-verde.','Massa: bata ovos, leite, ½ xícara de óleo, farinha e sal; misture 1 colher de fermento.','Em forma untada: metade da massa, recheio, resto da massa, parmesão por cima.','Asse a 180°C por 40 min. Acompanhe com salada.']},
+{id:'carne-panela',n:'Carne de panela com batata e cenoura',c:'carne',t:'1h20',
+ i:[['Acém em pedaços',800,'g','a'],['Batata',400,'g','h'],['Cenoura',2,'un','h'],['Cebola',1,'un','h'],['Tomate',2,'un','h'],['Alho',3,'dente','h'],['Louro',null,'','d'],OLEO,SAL,ARROZ],
+ p:['Doure bem a carne em pouco óleo, aos poucos.','Junte cebola, alho, tomate e louro; cubra com água e cozinhe na pressão por 40 min.','Acrescente batata e cenoura e cozinhe sem pressão até ficarem macias.','Sirva com arroz.']},
+{id:'picadinho',n:'Picadinho de carne com legumes',c:'carne',t:'50 min',
+ i:[['Patinho em cubos',600,'g','a'],['Batata',300,'g','h'],['Cenoura',1,'un','h'],['Chuchu',1,'un','h'],['Cebola',1,'un','h'],['Tomate',2,'un','h'],['Alho',2,'dente','h'],['Cheiro-verde',1,'maço','h'],OLEO,SAL,ARROZ],
+ p:['Doure a carne em fogo alto.','Junte cebola, alho e tomate; cubra com água e cozinhe 25 min.','Adicione os legumes em cubos e cozinhe até ficarem macios.','Finalize com cheiro-verde e sirva com arroz.']},
+{id:'lasanha-bolonhesa',n:'Lasanha à bolonhesa (sem bechamel)',c:'carne',t:'1h15',
+ i:[['Massa de lasanha pré-cozida',250,'g','m'],['Carne moída',500,'g','a'],['Passata de tomate',2,'un','m'],['Muçarela fatiada',250,'g','l'],['Queijo parmesão ralado',50,'g','l'],['Cebola',1,'un','h'],['Alho',3,'dente','h'],['Manjericão',1,'maço','h'],AZ,SAL],
+ p:['Refogue a carne com cebola e alho; junte a passata e cozinhe 20 min. Molho bem úmido.','Monte camadas: molho, massa, muçarela… termine com molho e parmesão.','Cubra com papel-alumínio e asse a 200°C por 30 min; destampe e gratine 10 min.','Finalize com manjericão.']},
+{id:'almondegas',n:'Almôndegas ao sugo com espaguete',c:'carne',t:'1h',
+ i:[['Carne moída',600,'g','a'],['Ovos',1,'un','l'],['Farinha de rosca',60,'g','m'],['Passata de tomate',2,'un','m'],['Espaguete',500,'g','m'],['Queijo parmesão ralado',50,'g','l'],['Cebola',1,'un','h'],['Alho',3,'dente','h'],['Cheiro-verde',1,'maço','h'],AZ,SAL],
+ p:['Misture carne, ovo, farinha de rosca, cebola ralada, alho, cheiro-verde e sal. Modele bolinhas.','Doure as almôndegas e junte a passata; cozinhe 25 min em fogo baixo.','Cozinhe o espaguete al dente.','Sirva com parmesão. (Guarde massa e molho separados.)']},
+{id:'macarrao-bolonhesa',n:'Macarrão à bolonhesa',c:'carne',t:'40 min',
+ i:[['Carne moída',500,'g','a'],['Penne',500,'g','m'],['Passata de tomate',2,'un','m'],['Cenoura',1,'un','h'],['Cebola',1,'un','h'],['Alho',3,'dente','h'],['Queijo parmesão ralado',50,'g','l'],AZ,SAL],
+ p:['Refogue cebola, alho e cenoura ralada no azeite.','Junte a carne e doure bem.','Adicione a passata e cozinhe 25 min em fogo baixo.','Misture ao penne al dente e sirva com parmesão.']},
+{id:'quibe-assado',n:'Quibe assado com salada',c:'carne',t:'1h',
+ i:[['Trigo para quibe',250,'g','m'],['Carne moída (patinho)',600,'g','a'],['Hortelã',1,'maço','h'],['Cebola',2,'un','h'],['Alho',2,'dente','h'],['Tomate',2,'un','h'],['Pepino',1,'un','h'],['Limão',1,'un','h'],AZ,SAL],
+ p:['Hidrate o trigo em água por 30 min e esprema bem.','Misture com a carne, cebola, alho, hortelã picada e sal.','Espalhe em refratário untado, faça cortes em losango, regue com azeite e asse a 200°C por 35 min.','Salada de tomate e pepino com limão e azeite.']},
+{id:'ragu-polenta',n:'Ragu de carne com polenta',c:'carne',t:'2h',
+ i:[['Músculo ou acém',700,'g','a'],['Passata de tomate',1,'un','m'],['Cenoura',1,'un','h'],['Cebola',1,'un','h'],['Alho',3,'dente','h'],['Fubá',300,'g','m'],['Queijo parmesão ralado',50,'g','l'],['Louro',null,'','d'],AZ,SAL],
+ p:['Doure a carne em pedaços grandes; refogue cebola, cenoura e alho.','Junte passata, louro e água; cozinhe na pressão 45 min, até desfiar.','Desfie e deixe o molho apurar.','Polenta: fubá em 1,2 L de água com sal, mexendo 20 min; finalize com parmesão.']},
+{id:'chili',n:'Chili com carne e arroz',c:'carne',t:'45 min',
+ i:[['Carne moída',500,'g','a'],['Feijão vermelho ou carioca cozido',2,'lata','m'],['Tomate pelado',1,'lata','m'],['Pimentão vermelho',1,'un','h'],['Cebola',1,'un','h'],['Alho',3,'dente','h'],['Cominho',null,'','d'],['Páprica',null,'','d'],OLEO,SAL,ARROZ],
+ p:['Refogue cebola, alho e pimentão.','Junte a carne e doure; tempere com cominho, páprica e sal.','Adicione tomate pelado e feijão; cozinhe 25 min.','Sirva com arroz. Fica ainda melhor no segundo dia.']},
+{id:'vaca-atolada',n:'Vaca atolada',c:'carne',t:'1h30',
+ i:[['Costela bovina',1000,'g','a'],['Mandioca',800,'g','h'],['Tomate',2,'un','h'],['Cebola',1,'un','h'],['Pimentão verde',1,'un','h'],['Alho',3,'dente','h'],['Cheiro-verde',1,'maço','h'],OLEO,SAL],
+ p:['Doure a costela e cozinhe na pressão com água, alho e sal por 50 min.','Refogue cebola, tomate e pimentão; junte à carne.','Adicione a mandioca e cozinhe até ficar bem macia, com caldo grosso.','Finalize com cheiro-verde.']},
+{id:'arroz-carreteiro',n:'Arroz carreteiro',c:'carne',t:'50 min',
+ i:[['Carne seca dessalgada',400,'g','a'],['Linguiça calabresa',200,'g','a'],['Arroz',350,'g','m'],['Cebola',1,'un','h'],['Tomate',2,'un','h'],['Alho',3,'dente','h'],['Cheiro-verde',1,'maço','h'],OLEO],
+ p:['Dessalgue a carne seca (de véspera, trocando a água) e cozinhe na pressão 20 min; desfie.','Doure a calabresa e a carne seca; junte cebola, alho e tomate.','Adicione o arroz, refogue e cubra com água quente.','Cozinhe até secar e finalize com cheiro-verde.']},
+{id:'escondidinho-carne-seca',n:'Escondidinho de carne seca com mandioca',c:'carne',t:'1h15',
+ i:[['Carne seca dessalgada',500,'g','a'],['Mandioca',1000,'g','h'],['Cebola',2,'un','h'],['Alho',3,'dente','h'],['Manteiga',60,'g','l'],['Queijo coalho ralado',150,'g','l'],['Cheiro-verde',1,'maço','h'],SAL],
+ p:['Dessalgue, cozinhe e desfie a carne seca; refogue com cebola e alho.','Cozinhe a mandioca e amasse com manteiga e um pouco da água do cozimento (sem requeijão).','Monte: carne embaixo, purê em cima, queijo coalho.','Gratine a 200°C por 20 min.']},
+{id:'abobrinha-recheada',n:'Abobrinha recheada com carne moída',c:'carne',t:'50 min',
+ i:[['Abobrinha',3,'un','h'],['Carne moída',400,'g','a'],['Tomate',2,'un','h'],['Cebola',1,'un','h'],['Alho',2,'dente','h'],['Muçarela ralada',100,'g','l'],AZ,SAL,ARROZ],
+ p:['Corte as abobrinhas ao meio e retire o miolo (pique e reserve).','Refogue a carne com cebola, alho, tomate e o miolo picado.','Recheie as abobrinhas, cubra com muçarela e asse a 200°C por 25 min.','Sirva com arroz.']},
+{id:'fraldinha',n:'Fraldinha assada com batatas e chimichurri',c:'carne',t:'1h15',
+ i:[['Fraldinha',900,'g','a'],['Batata',600,'g','h'],['Salsinha',1,'maço','h'],['Alho',3,'dente','h'],['Vinagre',null,'','d'],['Orégano',null,'','d'],AZ,SAL],
+ p:['Tempere a fraldinha só com sal grosso e asse coberta a 200°C por 40 min, depois descoberta por 20 min.','Asse as batatas em cubos com azeite junto.','Chimichurri: salsinha e alho picados, orégano, vinagre, azeite e sal.','Fatie contra a fibra e sirva com o chimichurri.']},
+{id:'bife-acebolado',n:'Bife acebolado com arroz e feijão',c:'carne',t:'1h',
+ i:[['Contrafilé em bifes',600,'g','a'],['Feijão carioca',300,'g','m'],['Cebola',3,'un','h'],['Alho',4,'dente','h'],['Louro',null,'','d'],OLEO,SAL,ARROZ],
+ p:['Feijão: cozinhe na pressão com louro por 30 min; tempere com alho e cebola refogados.','Tempere os bifes com sal e alho e grelhe em frigideira bem quente.','Na mesma frigideira, refogue cebola em rodelas até dourar.','Sirva com arroz e feijão (o feijão rende a semana).']},
+{id:'sopa-musculo',n:'Sopa de legumes com músculo',c:'carne',t:'1h',
+ i:[['Músculo',500,'g','a'],['Batata',300,'g','h'],['Cenoura',2,'un','h'],['Abobrinha',1,'un','h'],['Cebola',1,'un','h'],['Alho',2,'dente','h'],['Macarrão para sopa',150,'g','m'],['Cheiro-verde',1,'maço','h'],OLEO,SAL],
+ p:['Doure o músculo em cubos; cozinhe na pressão com 2 L de água por 35 min.','Junte os legumes em cubos e cozinhe 15 min.','Adicione o macarrão e cozinhe até ficar macio.','Finalize com cheiro-verde. Congela muito bem.']},
+{id:'feijoada',n:'Feijoada simples',c:'porco',t:'2h',
+ i:[['Feijão preto',500,'g','m'],['Linguiça calabresa',300,'g','a'],['Costelinha suína',400,'g','a'],['Bacon',100,'g','a'],['Couve',1,'maço','h'],['Laranja',2,'un','h'],['Farinha de mandioca',250,'g','m'],['Cebola',1,'un','h'],['Alho',4,'dente','h'],['Louro',null,'','d'],SAL,ARROZ],
+ p:['Deixe o feijão de molho na véspera.','Doure bacon, costelinha e calabresa; junte cebola e alho.','Acrescente feijão, louro e água; cozinhe na pressão 40 min.','Sirva com arroz, couve refogada, farofa e laranja.']},
+{id:'costelinha-mandioca',n:'Costelinha suína assada com mandioca',c:'porco',t:'1h40',
+ i:[['Costelinha suína',1000,'g','a'],['Mandioca',800,'g','h'],['Laranja',2,'un','h'],['Limão',1,'un','h'],['Alho',4,'dente','h'],['Páprica',null,'','d'],AZ,SAL],
+ p:['Tempere a costelinha com suco de laranja, limão, alho, páprica e sal.','Asse coberta com papel-alumínio a 180°C por 1h.','Cozinhe a mandioca até ficar macia.','Destampe a costelinha, junte a mandioca na assadeira e doure por 25 min a 220°C.']},
+{id:'lombo-farofa',n:'Lombo suíno assado com farofa',c:'porco',t:'1h30',
+ i:[['Lombo suíno',800,'g','a'],['Laranja',2,'un','h'],['Alho',4,'dente','h'],['Cebola',2,'un','h'],['Bacon',100,'g','a'],['Ovos',2,'un','l'],['Farinha de mandioca',200,'g','m'],['Manteiga',30,'g','l'],SAL,ARROZ],
+ p:['Tempere o lombo com laranja, alho e sal (ideal de véspera).','Asse coberto a 200°C por 50 min; destampe e doure 20 min.','Farofa: doure bacon, cebola, os ovos mexidos e a manteiga; junte a farinha.','Sirva fatiado com arroz e farofa.']},
+{id:'lentilha-linguica',n:'Lentilha com linguiça e arroz',c:'porco',t:'45 min',
+ i:[['Lentilha',300,'g','m'],['Linguiça toscana',400,'g','a'],['Bacon',80,'g','a'],['Cenoura',1,'un','h'],['Cebola',1,'un','h'],['Alho',3,'dente','h'],['Louro',null,'','d'],SAL,ARROZ],
+ p:['Doure bacon e linguiça em rodelas.','Junte cebola, alho e cenoura em cubos.','Acrescente a lentilha, louro e água; cozinhe 25 min até ficar macia mas inteira.','Sirva com arroz.']},
+{id:'caldo-verde',n:'Caldo verde',c:'porco',t:'45 min',
+ i:[['Batata',800,'g','h'],['Couve',1,'maço','h'],['Linguiça calabresa',250,'g','a'],['Cebola',1,'un','h'],['Alho',3,'dente','h'],AZ,SAL],
+ p:['Cozinhe as batatas com cebola e alho em 1,5 L de água; bata no liquidificador.','Doure a calabresa em rodelas.','Volte o creme de batata à panela, junte a calabresa e a couve fatiada fininha.','Cozinhe 5 min e finalize com azeite.']},
+{id:'tropeiro',n:'Feijão tropeiro com bisteca',c:'porco',t:'1h',
+ i:[['Feijão carioca',300,'g','m'],['Bisteca suína',600,'g','a'],['Bacon',100,'g','a'],['Linguiça calabresa',200,'g','a'],['Ovos',3,'un','l'],['Couve',1,'maço','h'],['Farinha de mandioca',200,'g','m'],['Cebola',1,'un','h'],['Alho',3,'dente','h'],OLEO,SAL,ARROZ],
+ p:['Cozinhe o feijão al dente e escorra.','Doure bacon e calabresa, junte cebola, alho e os ovos mexidos.','Acrescente o feijão, a couve fatiada e, aos poucos, a farinha.','Grelhe as bistecas temperadas e sirva com arroz.']},
+{id:'baiao',n:'Baião de dois',c:'porco',t:'1h',
+ i:[['Arroz',300,'g','m'],['Feijão-de-corda',250,'g','m'],['Queijo coalho',200,'g','l'],['Bacon',100,'g','a'],['Linguiça calabresa',200,'g','a'],['Cebola',1,'un','h'],['Alho',3,'dente','h'],['Coentro',1,'maço','h'],SAL],
+ p:['Cozinhe o feijão-de-corda al dente (sem pressão, ~30 min); reserve o caldo.','Doure bacon e calabresa, junte cebola e alho.','Adicione o arroz e o feijão, cubra com o caldo do feijão e cozinhe até secar.','Finalize com queijo coalho em cubos e coentro.']},
+{id:'moqueca',n:'Moqueca de peixe',c:'peixe',t:'45 min',
+ i:[['Peixe em postas (cação ou tilápia)',700,'g','a'],['Pimentão vermelho',1,'un','h'],['Pimentão amarelo',1,'un','h'],['Tomate',3,'un','h'],['Cebola',2,'un','h'],['Leite de coco',200,'ml','m'],['Azeite de dendê',1,'un','m'],['Coentro',1,'maço','h'],['Limão',2,'un','h'],['Alho',2,'dente','h'],SAL,ARROZ],
+ p:['Tempere o peixe com limão, alho e sal por 20 min.','Em panela larga, faça camadas de cebola, tomate e pimentões em rodelas, com o peixe no meio.','Regue com leite de coco e 2 colheres de dendê; cozinhe tampado 20 min sem mexer.','Finalize com coentro. Sirva com arroz (e pirão, se quiser).']},
+{id:'peixe-assado',n:'Tilápia assada com legumes',c:'peixe',t:'40 min',
+ i:[['Filé de tilápia',600,'g','a'],['Batata',400,'g','h'],['Abobrinha',1,'un','h'],['Tomate-cereja',200,'g','h'],['Limão',1,'un','h'],['Alho',3,'dente','h'],['Cheiro-verde',1,'maço','h'],AZ,SAL],
+ p:['Asse as batatas em rodelas finas com azeite a 200°C por 20 min.','Tempere os filés com limão, alho e sal.','Coloque peixe, abobrinha e tomates sobre as batatas e asse mais 15–20 min.','Finalize com cheiro-verde.']},
+{id:'cuscuz-paulista',n:'Cuscuz paulista',c:'peixe',t:'40 min (+ geladeira)',
+ i:[['Farinha de milho flocada',300,'g','m'],['Sardinha em óleo',2,'lata','m'],['Tomate',3,'un','h'],['Cebola',1,'un','h'],['Alho',2,'dente','h'],['Ervilha',1,'lata','m'],['Palmito',1,'un','m'],['Ovos',3,'un','l'],['Azeitona',1,'pct','m'],['Passata de tomate',1,'un','m'],['Cheiro-verde',1,'maço','h'],AZ,SAL],
+ p:['Cozinhe os ovos. Refogue cebola, alho, tomate, passata, ervilha, palmito, azeitona e sardinha.','Junte ~800 ml de água quente e, aos poucos, a farinha de milho, mexendo até desgrudar.','Decore uma forma com ovo, tomate e sardinha e aperte a massa por cima.','Leve à geladeira 1h e desenforme. Acompanhe com salada.']},
+{id:'curry-grao',n:'Curry de grão-de-bico com legumes',c:'veg',t:'45 min',
+ i:[['Grão-de-bico cozido',2,'lata','m'],['Leite de coco',200,'ml','m'],['Abobrinha',1,'un','h'],['Cenoura',1,'un','h'],['Espinafre',1,'maço','h'],['Tomate',2,'un','h'],['Cebola',1,'un','h'],['Alho',2,'dente','h'],['Gengibre',1,'un','h'],['Curry em pó',null,'','d'],AZ,SAL,ARROZ],
+ p:['Refogue cebola, alho e gengibre; junte 2 colheres de curry.','Adicione tomate, cenoura e abobrinha em cubos.','Junte grão-de-bico e leite de coco; cozinhe 15 min.','Finalize com espinafre e sirva com arroz.']},
+{id:'berinjela-parmegiana',n:'Berinjela à parmegiana',c:'veg',t:'1h',
+ i:[['Berinjela',2,'un','h'],['Ovos',2,'un','l'],['Farinha de rosca',150,'g','m'],['Passata de tomate',2,'un','m'],['Muçarela fatiada',250,'g','l'],['Queijo parmesão ralado',50,'g','l'],['Manjericão',1,'maço','h'],['Alho',2,'dente','h'],AZ,SAL,ARROZ],
+ p:['Corte a berinjela em fatias, empane no ovo e farinha de rosca e asse a 200°C por 20 min.','Aqueça a passata com alho e manjericão.','Monte camadas: molho, berinjela, muçarela; termine com molho e parmesão.','Gratine a 200°C por 20 min. Sirva com arroz.']},
+{id:'panqueca-carne',n:'Panqueca de carne ao sugo',c:'carne',t:'1h',
+ i:[['Farinha de trigo',200,'g','m'],['Leite',400,'ml','l'],['Ovos',2,'un','l'],['Carne moída',500,'g','a'],['Passata de tomate',2,'un','m'],['Muçarela ralada',100,'g','l'],['Cebola',1,'un','h'],['Alho',2,'dente','h'],OLEO,SAL],
+ p:['Massa: bata farinha, leite, ovos, 2 colheres de óleo e sal. Faça as panquecas finas.','Refogue a carne com cebola, alho e um pouco de passata.','Recheie, enrole e coloque em refratário.','Cubra com o restante da passata e muçarela; gratine 15 min.']},
+{id:'omelete-forno',n:'Fritada de forno com legumes e salada',c:'veg',t:'45 min',
+ i:[['Ovos',8,'un','l'],['Abobrinha',1,'un','h'],['Espinafre',1,'maço','h'],['Tomate',2,'un','h'],['Cebola',1,'un','h'],['Queijo parmesão ralado',50,'g','l'],['Alface',1,'un','h'],['Batata',300,'g','h'],AZ,SAL],
+ p:['Cozinhe a batata em cubos até ficar quase macia.','Refogue cebola, abobrinha e espinafre.','Bata os ovos com sal e parmesão; misture legumes e batata.','Asse em refratário untado a 180°C por 25 min. Sirva com salada.']},
+];
+
+/* ===================== ESTADO ===================== */
+const KEY='cardapio-semana-v1';
+const DEFAULT_STATE={picks:[],checked:{},history:[],fav:{},block:{},custom:[],qtd:2,cats:[],
+  avoid:'molho branco, bechamel, creme de leite, requeijão, catupiry, cream cheese',cooldown:21,hidePantry:false};
+let S;
+try{ S=Object.assign({},DEFAULT_STATE,JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){ S={...DEFAULT_STATE}; }
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+const allRecipes=()=>RECIPES.concat(S.custom);
+const byId=id=>allRecipes().find(r=>r.id===id);
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);};
+const daysSince=iso=>Math.floor((new Date(today())-new Date(iso))/864e5);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800);}
+
+/* ===================== SORTEIO ===================== */
+function lastMade(id){let best=null;for(const h of S.history){if(h.recipeId===id&&(!best||h.date>best))best=h.date;}return best;}
+function isAvoided(r){
+  const words=S.avoid.split(',').map(norm).filter(Boolean);
+  const text=norm(r.n+' '+r.i.map(x=>x[0]).join(' '));
+  return words.some(w=>text.includes(w));
+}
+function weight(r,chosen,strict){
+  if(S.block[r.id]||isAvoided(r)) return 0;
+  if(chosen.includes(r.id)) return 0;
+  if(S.cats.length&&!S.cats.includes(r.c)) return 0;
+  const last=lastMade(r.id);
+  let w=1;
+  if(last){const d=daysSince(last); if(strict&&d<S.cooldown) return 0; w=Math.min(1,0.15+d/90);}
+  if(S.fav[r.id]) w*=1.7;
+  // variedade: evita repetir o tipo de proteína dos últimos registros e dentro do próprio sorteio
+  const recentCats=[...S.history].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,2).map(h=>byId(h.recipeId)).filter(Boolean).map(x=>x.c);
+  if(recentCats.includes(r.c)) w*=0.5;
+  const pickedCats=chosen.map(byId).filter(Boolean).map(x=>x.c);
+  if(pickedCats.includes(r.c)) w*=0.15;
+  return w;
+}
+function drawOne(chosen){
+  for(const strict of [true,false]){
+    const pool=allRecipes().map(r=>[r,weight(r,chosen,strict)]).filter(x=>x[1]>0);
+    const tot=pool.reduce((s,x)=>s+x[1],0);
+    if(!tot) continue;
+    let x=Math.random()*tot;
+    for(const [r,w] of pool){x-=w;if(x<=0)return r.id;}
+    return pool[pool.length-1][0].id;
+  }
+  return null;
+}
+function sortear(){
+  const picks=[];
+  for(let k=0;k<S.qtd;k++){const id=drawOne(picks);if(id)picks.push(id);}
+  if(!picks.length){toast('Nenhuma receita disponível com esses filtros');return;}
+  S.picks=picks;S.checked={};save();renderPicks();renderList();
+}
+function trocar(i){
+  const id=drawOne(S.picks); // evita a atual também
+  if(!id){toast('Não há outra opção com esses filtros');return;}
+  S.picks[i]=id;S.checked={};save();renderPicks();renderList();
+}
+
+/* ===================== RENDER ===================== */
+function fmtQty(q,u){
+  if(q==null) return '';
+  if(u==='g'&&q>=1000) return (Math.round(q/100)/10).toString().replace('.',',')+' kg';
+  if(u==='ml'&&q>=1000) return (Math.round(q/100)/10).toString().replace('.',',')+' L';
+  const n=(Math.round(q*10)/10).toString().replace('.',',');
+  const pl={dente:'dentes',maço:'maços',lata:'latas',pct:'pcts'};
+  return n+' '+(q>1&&pl[u]?pl[u]:u);
+}
+function recipeHTML(r){
+  const last=lastMade(r.id);
+  return `<div class="muted">${CATS[r.c]||''}${r.t?' · ⏱ '+esc(r.t):''} · rende ~4 porções${last?' · feito há '+daysSince(last)+' dias':''}</div>
+  <details><summary>Ingredientes e preparo</summary>
+    <ul class="ing">${r.i.map(x=>`<li>${esc(x[0])}${x[1]!=null?' — '+fmtQty(x[1],x[2]):''}</li>`).join('')}</ul>
+    ${r.p&&r.p.length?`<ol>${r.p.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}
+  </details>`;
+}
+function renderPicks(){
+  const el=$('#picks');
+  if(!S.picks.length){el.innerHTML='<div class="empty">Toque em <b>Sortear cardápio</b> quando faltar ideia 🙂</div>';return;}
+  el.innerHTML=S.picks.map((id,i)=>{const r=byId(id);if(!r)return'';return `
+    <div class="card pick">
+      <div class="top"><h3>${i+1}. ${esc(r.n)}</h3>
+        <button class="icon ${S.fav[r.id]?'on':''}" data-fav="${r.id}" title="Favorita">⭐</button></div>
+      ${recipeHTML(r)}
+      <div class="row" style="margin-top:10px">
+        <button class="btn sm ghost" data-trocar="${i}">🔄 Trocar</button>
+        <button class="btn sm" data-feito="${r.id}">✅ Foi feito hoje</button>
+      </div>
+    </div>`;}).join('')+
+    `<button class="btn main" onclick="go('lista')">🛒 Ver lista de compras</button>`;
+}
+function buildList(){
+  const map={};
+  for(const id of S.picks){const r=byId(id);if(!r)continue;
+    for(const [n,q,u,s] of r.i){
+      const k=norm(n)+'|'+(u||'');
+      if(!map[k]) map[k]={n,q:q,u,s:s||'m',from:[]};
+      else if(q!=null) map[k].q=(map[k].q||0)+q;
+      if(!map[k].from.includes(r.n)) map[k].from.push(r.n);
+    }}
+  return Object.entries(map).map(([k,v])=>({k,...v}));
+}
+function renderList(){
+  const items=buildList();
+  $('#hidePantry').checked=S.hidePantry;
+  $('#listaDe').innerHTML=S.picks.length?'Para: '+S.picks.map(id=>esc((byId(id)||{}).n||'')).join(' + '):'';
+  const body=$('#listBody');
+  if(!items.length){body.innerHTML='<div class="empty">Sorteie um cardápio primeiro.</div>';return;}
+  let html='';
+  for(const s of Object.keys(SEC)){
+    if(s==='d'&&S.hidePantry) continue;
+    const its=items.filter(x=>x.s===s).sort((a,b)=>a.n.localeCompare(b.n));
+    if(!its.length) continue;
+    html+=`<h3>${SEC[s]}</h3>`+its.map(x=>`<label class="item ${S.checked[x.k]?'done':''}">
+      <input type="checkbox" data-chk="${esc(x.k)}" ${S.checked[x.k]?'checked':''}>
+      <span>${esc(x.n)}</span><small>${fmtQty(x.q,x.u)}</small></label>`).join('');
+  }
+  body.innerHTML=html;
+}
+function listText(){
+  const items=buildList();let t='🛒 *Lista de compras*\n'+S.picks.map(id=>'• '+(byId(id)||{}).n).join('\n')+'\n';
+  for(const s of Object.keys(SEC)){
+    if(s==='d'&&S.hidePantry) continue;
+    const its=items.filter(x=>x.s===s&&!S.checked[x.k]).sort((a,b)=>a.n.localeCompare(b.n));
+    if(!its.length) continue;
+    t+='\n*'+SEC[s]+'*\n'+its.map(x=>'- '+x.n+(x.q!=null?' ('+fmtQty(x.q,x.u)+')':'')).join('\n')+'\n';
+  }
+  return t;
+}
+function renderChips(){
+  $('#qtd').innerHTML=[1,2,3,4].map(n=>`<span class="chip ${S.qtd===n?'on':''}" data-qtd="${n}">${n} prato${n>1?'s':''}</span>`).join('');
+  $('#cats').innerHTML=`<span class="chip ${!S.cats.length?'on':''}" data-cat="">Todos</span>`+
+    Object.entries(CATS).filter(([k])=>k!=='nossa'||S.custom.length).map(([k,v])=>`<span class="chip ${S.cats.includes(k)?'on':''}" data-cat="${k}">${v}</span>`).join('');
+}
+function renderHistory(){
+  const sel=$('#hRecipe');
+  sel.innerHTML='<option value="">— escolha a receita —</option>'+
+    allRecipes().slice().sort((a,b)=>a.n.localeCompare(b.n)).map(r=>`<option value="${r.id}">${esc(r.n)}</option>`).join('')+
+    '<option value="__outro">✏️ Outro (digitar)</option>';
+  if(!$('#hDate').value) $('#hDate').value=today();
+  const h=[...S.history].sort((a,b)=>b.date.localeCompare(a.date));
+  $('#histList').innerHTML=h.length?h.map(x=>{const r=byId(x.recipeId);const [y,m,d]=x.date.split('-');
+    return `<div class="hist"><div><b>${esc(r?r.n:x.text)}</b><div class="muted">${d}/${m}/${y}${!r?' · fora do catálogo':''}</div></div>
+    <button class="btn sm danger" data-delh="${x.id}">Apagar</button></div>`;}).join(''):'<div class="empty">Nada registrado ainda.</div>';
+}
+function renderRecipes(){
+  const q=norm($('#search').value||'');
+  const list=allRecipes().filter(r=>!q||norm(r.n+' '+r.i.map(x=>x[0]).join(' ')).includes(q))
+    .sort((a,b)=>a.c.localeCompare(b.c)||a.n.localeCompare(b.n));
+  $('#recipeList').innerHTML=list.map(r=>`<div class="recipe-row"><div style="flex:1">
+      <b>${esc(r.n)}</b>${isAvoided(r)?' <span class="tag" style="background:#fbe9e5;color:#b4452f">restrição</span>':''}
+      ${recipeHTML(r)}</div>
+      <div style="display:flex;flex-direction:column">
+        <button class="icon ${S.fav[r.id]?'on':''}" data-fav="${r.id}" title="Favorita">⭐</button>
+        <button class="icon ${S.block[r.id]?'on':''}" data-block="${r.id}" title="Não queremos">🚫</button>
+        ${r.c==='nossa'?`<button class="icon on" data-delr="${r.id}" title="Excluir">🗑️</button>`:''}
+      </div></div>`).join('')||'<div class="empty">Nenhuma receita encontrada.</div>';
+  $('#cCat').innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${k==='nossa'?'selected':''}>${v}</option>`).join('');
+}
+function renderSettings(){$('#avoid').value=S.avoid;$('#cooldown').value=S.cooldown;}
+function renderAll(){renderChips();renderPicks();renderList();renderHistory();renderRecipes();renderSettings();}
+
+/* ===================== AÇÕES ===================== */
+function go(t){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===t));
+  if(t==='lista')renderList(); if(t==='historico')renderHistory(); if(t==='receitas')renderRecipes();
+  window.scrollTo(0,0);
+}
+function addHistory(recipeId,text,date){
+  S.history.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:date||today(),recipeId:recipeId||null,text:text||''});
+  save();
+}
+function matchRecipe(text){
+  const t=norm(text);if(!t)return null;
+  let best=null,score=0;
+  for(const r of allRecipes()){
+    const n=norm(r.n);
+    if(n===t||n.includes(t)) return r;
+    const words=t.split(/\s+/).filter(w=>w.length>3);
+    const s=words.filter(w=>n.includes(w)).length;
+    if(s>score){score=s;best=r;}
+  }
+  return score>=2?best:null;
+}
+const SEC_GUESS=[[/carne|frango|peixe|til[aá]pia|lingui|bacon|costel|lombo|patinho|ac[eé]m|m[uú]sculo|fil[eé]|camar|salm|bisteca|cox/,'a'],
+ [/queijo|leite|ovo|manteiga|iogurte|mu[cç]arela|presunto/,'l'],
+ [/^(sal|azeite|[oó]leo|pimenta|or[eé]gano|louro|p[aá]prica|cominho|vinagre|a[cç][uú]car)/,'d'],
+ [/tomate|cebola|alho|batata|cenoura|abobrinha|piment[aã]o|cheiro|salsinha|coentro|couve|alface|lim[aã]o|laranja|br[oó]colis|repolho|mandioca|espinafre|chuchu|quiabo|berinjela|gengibre|hortel|manjeric|banana|ab[oó]bora|pepino|r[uú]cula/,'h']];
+function parseIng(line){
+  line=line.trim();if(!line)return null;
+  const m=line.match(/^([\d.,\/]+)\s*(kg|g|ml|l|un|unidades?|dentes?|ma[cç]os?|latas?|pcts?|pacotes?)?\s+(?:de\s+)?(.+)$/i);
+  let q=null,u='',n=line;
+  if(m){q=parseFloat(m[1].replace(',','.'));if(m[1].includes('/')){const [a,b]=m[1].split('/');q=+a/+b;}
+    u=(m[2]||'un').toLowerCase();n=m[3];
+    if(u==='kg'){q*=1000;u='g';} if(u==='l'){q*=1000;u='ml';}
+    if(/^unidade/.test(u))u='un'; if(/^dente/.test(u))u='dente'; if(/^ma[cç]o/.test(u))u='maço'; if(/^lata/.test(u))u='lata'; if(/^(pct|pacote)/.test(u))u='pct';}
+  n=n.charAt(0).toUpperCase()+n.slice(1);
+  const nn=norm(n);let s='m';for(const [re,sec] of SEC_GUESS){if(re.test(nn)){s=sec;break;}}
+  return [n,q,u,s];
+}
+
+document.addEventListener('click',e=>{
+  const d=e.target.closest('[data-t],[data-qtd],[data-cat],[data-trocar],[data-feito],[data-fav],[data-block],[data-delh],[data-delr]');
+  if(!d)return; const ds=d.dataset;
+  if(ds.t){go(ds.t);}
+  else if(ds.qtd){S.qtd=+ds.qtd;save();renderChips();}
+  else if(ds.cat!==undefined){ if(!ds.cat)S.cats=[]; else S.cats=S.cats.includes(ds.cat)?S.cats.filter(c=>c!==ds.cat):[...S.cats,ds.cat]; save();renderChips();}
+  else if(ds.trocar!==undefined){trocar(+ds.trocar);}
+  else if(ds.feito){addHistory(ds.feito);toast('Registrado no histórico ✅');renderPicks();}
+  else if(ds.fav){S.fav[ds.fav]=!S.fav[ds.fav];save();renderPicks();renderRecipes();}
+  else if(ds.block){S.block[ds.block]=!S.block[ds.block];save();renderRecipes();}
+  else if(ds.delh){S.history=S.history.filter(h=>h.id!==ds.delh);save();renderHistory();}
+  else if(ds.delr){if(confirm('Excluir esta receita?')){S.custom=S.custom.filter(r=>r.id!==ds.delr);S.picks=S.picks.filter(p=>p!==ds.delr);save();renderAll();}}
+});
+document.addEventListener('change',e=>{
+  if(e.target.dataset.chk){S.checked[e.target.dataset.chk]=e.target.checked;save();e.target.closest('label').classList.toggle('done',e.target.checked);}
+});
+$('#btnSortear').onclick=sortear;
+$('#hidePantry').onchange=e=>{S.hidePantry=e.target.checked;save();renderList();};
+$('#btnUncheck').onclick=()=>{S.checked={};save();renderList();};
+$('#btnCopy').onclick=async()=>{try{await navigator.clipboard.writeText(listText());toast('Lista copiada 📋');}catch(e){prompt('Copie a lista:',listText());}};
+$('#btnWhats').onclick=()=>{
+  const t=listText();
+  if(navigator.share){navigator.share({text:t}).catch(()=>{});}
+  else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+};
+$('#hRecipe').onchange=e=>{$('#hText').style.display=e.target.value==='__outro'?'block':'none';};
+$('#btnAddHist').onclick=()=>{
+  const v=$('#hRecipe').value,date=$('#hDate').value||today();
+  if(v&&v!=='__outro'){addHistory(v,'',date);}
+  else{const t=$('#hText').value.trim(); if(!t){toast('Escolha ou digite o prato');return;}
+    const r=matchRecipe(t); addHistory(r?r.id:null,t,date); if(r)toast('Reconhecido como: '+r.n);}
+  $('#hText').value='';$('#hRecipe').value='';$('#hText').style.display='none';
+  if(!document.querySelector('#toast.on'))toast('Registrado ✅');
+  renderHistory();
+};
+$('#search').oninput=renderRecipes;
+$('#btnAddRecipe').onclick=()=>{
+  const n=$('#cName').value.trim();if(!n){toast('Dê um nome ao prato');return;}
+  const i=$('#cIng').value.split('\n').map(parseIng).filter(Boolean);
+  if(!i.length){toast('Liste pelo menos um ingrediente');return;}
+  const p=$('#cPrep').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  S.custom.push({id:'nossa-'+Date.now().toString(36),n,c:$('#cCat').value,t:'',i,p});
+  save();$('#cName').value=$('#cIng').value=$('#cPrep').value='';toast('Receita salva 🎉');renderAll();
+};
+$('#btnSaveSettings').onclick=()=>{S.avoid=$('#avoid').value;S.cooldown=Math.max(0,+$('#cooldown').value||0);save();toast('Ajustes salvos');renderRecipes();};
+$('#btnExport').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));
+  a.download='cardapio-backup-'+today()+'.json';a.click();
+};
+$('#fileImport').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const data=JSON.parse(await f.text());
+    if(!confirm('Juntar o histórico e as receitas do arquivo com os deste aparelho?'))return;
+    const ids=new Set(S.history.map(h=>h.id));
+    S.history=S.history.concat((data.history||[]).filter(h=>!ids.has(h.id)));
+    const rids=new Set(S.custom.map(r=>r.id));
+    S.custom=S.custom.concat((data.custom||[]).filter(r=>!rids.has(r.id)));
+    Object.assign(S.fav,data.fav||{});Object.assign(S.block,data.block||{});
+    save();renderAll();toast('Dados importados ✅');
+  }catch(err){toast('Arquivo inválido');}
+  e.target.value='';
+};
+renderAll();
+</script>
+</body>
+</html>
