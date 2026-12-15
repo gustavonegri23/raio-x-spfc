@@ -76,7 +76,38 @@
    30.5
   ],
   "palpite": "V",
-  "palpiteFonte": "favorito do modelo (trocar pelo palpite do analista, se quiser)"
+  "palpiteFonte": "favorito do modelo (trocar pelo palpite do analista, se quiser)",
+  "real": {
+   "placar": "0x1",
+   "res": "D",
+   "xi": [
+    "Rafael",
+    "Rafael Tolói",
+    "Robert Arboleda",
+    "Luis Osorio",
+    "Pedro Lima",
+    "Pablo Maia",
+    "Danielzinho",
+    "Iago Borduchi",
+    "Artur",
+    "Lucas Moura",
+    "Jonathan Calleri"
+   ],
+   "acertosXI": 8,
+   "foraDoPlano": [
+    "Rafael Tolói",
+    "Luis Osorio",
+    "Pablo Maia"
+   ],
+   "naoUsados": [
+    "Sabino",
+    "Newton",
+    "Marcos Antônio"
+   ],
+   "acertouPalpite": false,
+   "acertouModelo": false,
+   "brier": 0.742
+  }
  },
  {
   "rd": 36,
@@ -102,7 +133,40 @@
    46
   ],
   "palpite": "D",
-  "palpiteFonte": "favorito do modelo (trocar pelo palpite do analista, se quiser)"
+  "palpiteFonte": "favorito do modelo (trocar pelo palpite do analista, se quiser)",
+  "real": {
+   "placar": "1x1",
+   "res": "E",
+   "xi": [
+    "Rafael",
+    "Newton",
+    "Robert Arboleda",
+    "Luis Osorio",
+    "Pedro Lima",
+    "Djhordney",
+    "Pablo Maia",
+    "Damián Bobadilla",
+    "Iago Borduchi",
+    "Luciano",
+    "Jonathan Calleri"
+   ],
+   "acertosXI": 7,
+   "foraDoPlano": [
+    "Luis Osorio",
+    "Djhordney",
+    "Pablo Maia",
+    "Luciano"
+   ],
+   "naoUsados": [
+    "Sabino",
+    "Danielzinho",
+    "Lucas Moura",
+    "Artur"
+   ],
+   "acertouPalpite": false,
+   "acertouModelo": false,
+   "brier": 0.855
+  }
  },
  {
   "rd": 37,
@@ -128,7 +192,44 @@
    22.5
   ],
   "palpite": "V",
-  "palpiteFonte": "favorito do modelo (trocar pelo palpite do analista, se quiser)"
+  "palpiteFonte": "favorito do modelo (trocar pelo palpite do analista, se quiser)",
+  "real": {
+   "placar": "3x1",
+   "res": "V",
+   "xi": [
+    "Rafael",
+    "Pedro Lima",
+    "Robert Arboleda",
+    "Luis Osorio",
+    "Iago Borduchi",
+    "Damián Bobadilla",
+    "Pablo Maia",
+    "Artur",
+    "Luciano",
+    "Lucas Moura",
+    "Jonathan Calleri"
+   ],
+   "acertosXI": 5,
+   "foraDoPlano": [
+    "Pedro Lima",
+    "Luis Osorio",
+    "Iago Borduchi",
+    "Damián Bobadilla",
+    "Pablo Maia",
+    "Lucas Moura"
+   ],
+   "naoUsados": [
+    "Sabino",
+    "Rafael Tolói",
+    "Wendell",
+    "Marcos Antônio",
+    "Danielzinho",
+    "Lucas Ramon"
+   ],
+   "acertouPalpite": true,
+   "acertouModelo": true,
+   "brier": 0.319
+  }
  },
  {
   "rd": 38,
@@ -154,6 +255,49 @@
    54.4
   ],
   "palpite": "D",
-  "palpiteFonte": "favorito do modelo (trocar pelo palpite do analista, se quiser)"
+  "palpiteFonte": "favorito do modelo (trocar pelo palpite do analista, se quiser)",
+  "real": {
+   "placar": "1x1",
+   "res": "E",
+   "xi": [
+    "Rafael",
+    "Newton",
+    "Luis Osorio",
+    "Iago Borduchi",
+    "Pedro Lima",
+    "Djhordney",
+    "Pablo Maia",
+    "Lucca",
+    "Gustavo Santana",
+    "Ferreirinha",
+    "Ryan Francisco"
+   ],
+   "acertosXI": 2,
+   "foraDoPlano": [
+    "Newton",
+    "Luis Osorio",
+    "Pedro Lima",
+    "Djhordney",
+    "Pablo Maia",
+    "Lucca",
+    "Gustavo Santana",
+    "Ferreirinha",
+    "Ryan Francisco"
+   ],
+   "naoUsados": [
+    "Sabino",
+    "Rafael Tolói",
+    "Robert Arboleda",
+    "Damián Bobadilla",
+    "Danielzinho",
+    "Lucas Ramon",
+    "Lucas Moura",
+    "Artur",
+    "Jonathan Calleri"
+   ],
+   "acertouPalpite": false,
+   "acertouModelo": false,
+   "brier": 0.93
+  }
  }
 ]

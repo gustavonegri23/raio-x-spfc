@@ -2,7 +2,7 @@
 
 # Raio-X Tricolor 2026
 
-**Análise de desempenho independente do São Paulo FC no Brasileirão Série A 2026, atualizada a cada rodada.**
+**Análise de desempenho independente do São Paulo FC no Brasileirão Série A 2026, atualizada a cada rodada. Temporada encerrada: edição final em 15/12/2026, com o arquivo em `arquivo/2026/`.**
 
 **[Abrir o relatório →](https://gustavonegri23.github.io/raio-x-spfc/)**
 
@@ -17,7 +17,7 @@ O site é organizado como uma reportagem em quatro capítulos, cada um responden
 | **01 · A temporada** | O que aconteceu? | Trajetória rodada a rodada, troca de técnicos e campanha nas copas |
 | **02 · O diagnóstico** | Por que o time perde pontos? | Mando de campo, confrontos, clássicos, finalização (xG), mapa de chutes, minuto do jogo, sistema tático e GPS |
 | **03 · O elenco** | Quem sustenta o time? | Dependência do ataque, impacto de cada jogador em campo e ficha individual com mapa de calor |
-| **04 · A reta final** | O que fazer agora? | Prioridades, simulador das rodadas restantes e escalação sugerida para cada jogo |
+| **04 · Balanço e 2027** | O que levar para 2027? | Os 60 jogos do ano, placar final das previsões, nova gestão, reforço por setor, plano e metas para 2027 |
 | **Epílogo · Método e acerto** | Dá para confiar? | Fontes, checagens e o placar das previsões feitas antes de cada jogo |
 
 ## Como é atualizado

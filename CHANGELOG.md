@@ -1,5 +1,14 @@
 # Changelog
 
+## 15/12/2026 · fim de temporada (rodadas 35 a 38 e os 60 jogos do ano)
+
+- Coleta completa do SofaScore até a 38ª rodada (4 etapas, sem falhas) pelo Chrome, com o computador fora do alcance; `data/rodadas/rodada-38.json` reconstituído no ambiente de trabalho e conferido bloco a bloco. O SofaScore não trouxe a distância por jogo nas rodadas 35 a 38; o GPS das rodadas 1 a 34 foi mantido. Checagens automáticas sem erro.
+- **Capa:** relatório R38, edição final, corte 15 dez. Título "Quinto em casa, 16º fora de casa", lede, KPIs finais (11º, 49 pts, 44:43, 65/21 e 47% no ano), seis achados da temporada e notícias de 19/11 a 11/12 (saída de Dorival, eleição de Marcelo Portugal Gouvêa, Guanaes e Cícero Souza, Sul-Americana, aportes, Lucas e Artur). O placar mostra FIM.
+- **Capítulo 04 virou "Balanço e 2027"** (O que levar para 2027?): os 60 jogos em quatro competições, mês a mês e por técnico; mando e decisão dos jogos no ano; elenco no ano (24 que mais jogaram); placar final das previsões, o que acertou e errou; nova gestão, dívida, calendário e decisões de elenco; prioridades de reforço por setor; plano em sete frentes e oito metas para 2027. Simulador e escalações saíram (`data/escalacoes.js` vazio).
+- Capítulos 01 a 03 atualizados até a 38ª: trajetória, técnicos (todas as competições), mando por nível do adversário com a tabela final, diagnóstico de gols (44 × 53,4 de xG; 10 pontos perdidos após os 80′), tipos de gol, mapa por jogada, formações (3-4-2-1 com 1,70 ponto por jogo), ataque (Calleri 12, Luciano 9), impacto e duplas. `data/notas.js`: Rafael, Calleri, Luciano, Artur, Bobadilla e Pedro Lima.
+- Card de encerramento (`relatorios/card-rodada-38.png`), `og-card.png` novo, `relatorios/retrospectiva-2026.md` e arquivo da temporada em `arquivo/2026/`.
+- Os achados para as redes ficam num documento à parte, fora do site.
+
 ## 05/11/2026 · pós-rodada 34 (São Paulo 0 x 0 Corinthians, Vila Belmiro)
 
 - Coleta do SofaScore completa (4 etapas, sem falhas) em `data/rodadas/rodada-34.json`; checagens automáticas sem erro nem aviso.

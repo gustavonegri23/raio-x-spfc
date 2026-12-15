@@ -27,10 +27,15 @@ Regra: a cada atualização de rodada, fazer **um** item da lista (o primeiro qu
 
 ## Para 2027
 
-- [ ] Planejamento: contratos que terminam, idade por posição, perfil de reforço por setor.
-- [ ] Trocar o ID de temporada no coletor (`SEASON`) e abrir `data/rodadas/2027/`.
+- [ ] **Trocar o ID de temporada no coletor (`SEASON`, hoje 87678) quando o Brasileirão 2027 começar (27/01).** O ID novo sai de `/api/v1/unique-tournament/325/seasons` no SofaScore. Abrir `data/rodadas/2027/` e guardar as rodadas de 2026 só no computador.
+- [ ] **Coletar todas as competições, não só o Brasileirão.** A edição final de 2026 mostrou que o padrão casa × fora e a volta do intervalo valem para os 60 jogos; o coletor de 2027 deve trazer Paulistão, Copa do Brasil e Sul-Americana.
+- [ ] **Placar das metas de 2027.** Os oito indicadores do capítulo 04 (pontos fora, bola parada, pontos após os 80', gols entre 46 e 60 min, dependência da dupla, técnicos) viram uma seção que se atualiza sozinha a cada rodada.
+- [ ] **Avaliação do técnico por processo.** Saldo de xG, chutes cedidos e pontos fora em janelas fixas (fim do Paulistão, 10ª rodada, fim do 1º turno).
+- [ ] **Recuperar o GPS por jogo.** Desde a 35ª rodada o SofaScore não trouxe a distância do time; verificar se mudou o nome do campo.
 
 ## Feito
+
+- 15/12/2026 · Edição final da temporada: capítulo 04 virou "Balanço e 2027" (60 jogos em todas as competições, placar final das previsões, prioridades de reforço por setor, plano e metas para 2027) e o item "Planejamento: contratos, idade por posição e reforço por setor" entrou no relatório.
 
 - 05/11/2026 · Gráficos por rodada leem o número de rodadas dos dados (parte do item "Tirar os números fixos").
 
