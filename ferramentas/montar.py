@@ -323,7 +323,7 @@ if __name__ == '__main__':
     if os.path.exists(ih):
         v = f"{o['rodada']}-{time.strftime('%Y%m%d%H%M')}"
         h = open(ih, encoding='utf-8').read()
-        h2 = re.sub(r'src="(data/[a-z\-]+\.js)(\?v=[^"]*)?"', lambda m: f'src="{m.group(1)}?v={v}"', h)
+        h2 = re.sub(r'(src|href)="((?:data|visual)/[a-z0-9\-]+\.(?:js|css))(\?v=[^"]*)?"', lambda m: f'{m.group(1)}="{m.group(2)}?v={v}"', h)
         if h2 != h:
             open(ih, 'w', encoding='utf-8').write(h2)
     R = analisar(o)

@@ -32,7 +32,7 @@ flowchart LR
 
 - **Checagens antes de publicar:** placar × lista de gols, mapa de chutes, tabela × campanha, minutos e notas plausíveis. Se um número não fecha, a publicação para ou sai com selo de dados incompletos.
 - **Previsões com registro:** a escalação sugerida e o palpite ficam gravados antes do apito e não são editados depois. O placar de acertos é calculado automaticamente, ao lado do favorito do modelo e do índice de Brier.
-- **Partes que se atualizam sozinhas:** a campanha da capa, o placar do próximo jogo, o simulador, as fichas dos jogadores, o card da rodada e a imagem de prévia leem os dados gerados, sem texto copiado à mão.
+- **Partes que se atualizam sozinhas:** o estádio 3D da capa (cada setor é um jogo, cada degrau é um ponto), a matriz de confrontos, o impacto em campo, o placar do próximo jogo, o simulador, as fichas dos jogadores, o card da rodada e a imagem de prévia leem os dados gerados, sem texto copiado à mão.
 
 ## Estrutura
 
@@ -40,7 +40,12 @@ flowchart LR
 raio-x-spfc/
 ├── index.html               relatório: capa + capítulos (Temporada, Diagnóstico, Elenco, Reta final, Método)
 ├── og-card.png              imagem de prévia do link e do topo deste README (gerada por gerar-og.js)
+├── visual/
+│   ├── estilo.css           identidade visual (cores, letra, barras com volume)
+│   ├── cena3d.js            motor das cenas 3D (estádio, barras, campo, relevo, bolas), sobre Three.js
+│   └── pagina.js            liga os dados às cenas; nenhum número é escrito aqui
 ├── data/
+│   ├── ano.js               os 60 jogos do ano, todas as competições
 │   ├── dados.js             dados da rodada atual (gerado pelo montar.py; não editar à mão)
 │   ├── notas.js             "leitura do analista" de cada jogador (texto, editado a cada rodada)
 │   ├── escalacoes.js        escalações sugeridas para os próximos jogos e atualizações pré-jogo

@@ -1,5 +1,12 @@
 # Changelog
 
+## 21/12/2026 · visual novo, em 3D
+
+- **Identidade:** campos cheios de vermelho, preto e branco; letra Anybody, larga em casa e apertada fora. Estilo em `visual/estilo.css`, carregado depois do estilo base.
+- **Cenas 3D** (`visual/cena3d.js` e `visual/pagina.js`, com Three.js 0.160 pela jsDelivr): estádio da capa em que cada setor é um jogo e cada degrau um ponto, com três divisões (casa e fora, turno, adversário); estádio dos 60 jogos do ano; chance de Top 5 e Z4 em paredes; gols, xG, notas e GPS em barras; todas as finalizações num campo só, com câmera e filtros; mapa de calor em relevo; gols de cada jogador com a trajetória. Sem WebGL, os gráficos 2D continuam aparecendo.
+- **Correções:** a matriz de confrontos ainda mostrava as rodadas 35 a 38 como "a jogar" e as posições da 34ª, agora lê `data/dados.js`; o gráfico de impacto em campo estava com números antigos, agora é calculado dos dados (uma casa decimal); gols sofridos com Roger Machado na tabela 1.2 (17, não 16); cobertura do GPS na ficha (29 de 38 rodadas).
+- `index.html` virou documento completo (idioma, codificação e viewport); o `montar.py` também carimba a versão dos arquivos de `visual/`; `og-card.png` com o estádio.
+
 ## 15/12/2026 · fim de temporada (rodadas 35 a 38 e os 60 jogos do ano)
 
 - Coleta completa do SofaScore até a 38ª rodada (4 etapas, sem falhas) pelo Chrome, com o computador fora do alcance; `data/rodadas/rodada-38.json` reconstituído no ambiente de trabalho e conferido bloco a bloco. O SofaScore não trouxe a distância por jogo nas rodadas 35 a 38; o GPS das rodadas 1 a 34 foi mantido. Checagens automáticas sem erro.

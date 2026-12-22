@@ -1,4 +1,10 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Raio-X Tricolor 2026</title>
+<meta name="claude:search" content="Relatório de análise de desempenho independente de um clube de futebol no Brasileirão 2026, com capa e quatro capítulos: temporada, diagnóstico, elenco e balanço com plano para 2027. Visual vermelho, preto e branco com gráficos em 3D: um estádio em que cada setor é um jogo e cada degrau um ponto, campo com todas as finalizações, mapas de calor em relevo e ficha de cada jogador.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Análise de desempenho independente do São Paulo FC no Brasileirão 2026, atualizada a cada rodada. Por Gustavo Negri Tavares.">
 <meta property="og:type" content="article">
@@ -7,12 +13,12 @@
 <meta property="og:image" content="https://gustavonegri23.github.io/raio-x-spfc/og-card.png">
 <meta property="og:url" content="https://gustavonegri23.github.io/raio-x-spfc/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#141416">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141416'/%3E%3Crect y='0' width='32' height='5' fill='%23C8102E'/%3E%3Crect y='5' width='32' height='4' fill='%23fff'/%3E%3Ctext x='16' y='27' font-family='Arial Narrow,Arial' font-weight='900' font-size='17' fill='%23fff' text-anchor='middle'%3ERX%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#d4001a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d4001a'/%3E%3Crect y='0' width='32' height='5' fill='%23120809'/%3E%3Crect y='5' width='32' height='4' fill='%23fff'/%3E%3Ctext x='16' y='27' font-family='Arial Narrow,Arial' font-weight='900' font-size='17' fill='%23fff' text-anchor='middle'%3ERX%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
 <style>
 /* Layout: relatório de análise de desempenho — faixa tricolor no topo, coluna de leitura de ~72ch, gráficos e matrizes que podem alargar até 1120px */
 :root{
@@ -555,6 +561,10 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
 .nw .src{font-size:12px;color:var(--muted);margin-top:8px}
 .nw .src a{color:inherit}
 </style>
+<link rel="stylesheet" href="visual/estilo.css?v=38-202612212345">
+</head>
+<body>
+
 
 
 <div class="stripe" aria-hidden="true"></div>
@@ -580,7 +590,15 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
         <div class="pl-r" id="pl-r"><span>SÃO PAULO</span><span>&nbsp;</span></div>
       </div>
       <h1>Quinto em casa, <em>16º fora de casa</em></h1>
-      <p class="lede">O São Paulo terminou o Brasileirão em 11º, com 49 pontos e vaga na fase de grupos da Sul-Americana de 2027. Na tabela só de mandantes seria o 5º; na de visitantes, o 16º. Somando Paulistão, Copa do Brasil e Sul-Americana, foram 60 jogos, 23 vitórias e nenhuma vitória fora de casa desde 8 de abril. Esta edição fecha 2026 e abre 2027: onde os pontos foram perdidos, quem sustentou o time e o que fazer com presidente, executivo e técnico novos.</p>
+      <div class="palco so3d"><div id="est"></div></div>
+      <div class="palco-b">
+        <div class="so3d">
+          <div class="modos" role="group" aria-label="Como dividir o estádio"><button type="button" data-modo="mando" aria-pressed="true">Casa e fora</button><button type="button" data-modo="turno" aria-pressed="false">Por turno</button><button type="button" data-modo="tabela" aria-pressed="false">Pelo adversário</button></div>
+          <p class="v3-info" id="est-info" aria-live="polite">Toque num setor para ver o jogo. Arraste para girar.</p>
+          <p class="v3-ler">Cada setor é um jogo do Brasileirão e cada degrau, um ponto. A vitória enche os três, o empate enche um e a derrota deixa a arquibancada vazia.</p>
+        </div>
+        <p class="lede">O São Paulo terminou o Brasileirão em 11º, com 49 pontos e vaga na fase de grupos da Sul-Americana de 2027. Na tabela só de mandantes seria o 5º; na de visitantes, o 16º. Somando Paulistão, Copa do Brasil e Sul-Americana, foram 60 jogos, 23 vitórias e nenhuma vitória fora de casa desde 8 de abril. Esta edição fecha 2026 e abre 2027: onde os pontos foram perdidos, quem sustentou o time e o que fazer com presidente, executivo e técnico novos.</p>
+      </div>
       <figure class="camp" id="camp" aria-labelledby="camp-cap">
         <figcaption id="camp-cap" class="camp-cap">A campanha jogo a jogo, separada por mando</figcaption>
         <div class="camp-rows" id="camp-rows"></div>
@@ -643,14 +661,15 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
   <section aria-labelledby="s-traj">
   <span class="eyebrow"><b>1.1</b> · Trajetória</span>
   <h2 id="s-traj">Como a temporada escorregou</h2>
-  <div class="read"><p>A linha azul é a chance de terminar no Top 5 (vaga direta na Libertadores); a vermelha, o risco de rebaixamento. Cada ponto refaz 20.000 simulações do campeonato com o que se sabia naquela rodada. As faixas de fundo marcam o técnico no comando.</p></div>
+  <div class="read"><p>A parede de trás é a chance de terminar no Top 5 (vaga direta na Libertadores); a da frente, em vermelho, é o risco de rebaixamento. Cada ponto refaz 20.000 simulações do campeonato com o que se sabia naquela rodada. As faixas no chão marcam o técnico no comando.</p></div>
 
   <figure class="fig" id="fig-prob" style="margin-inline:0">
     <div class="fig-head">
       <span class="fig-title">Chance de Top 5 e de rebaixamento, rodada a rodada (%)</span>
       <span class="legend"><span><i style="background:var(--s-lib)"></i>Top 5 (Libertadores)</span><span><i style="background:var(--s-z4)"></i>Z4 (rebaixamento)</span></span>
     </div>
-    <div class="scroll"><svg id="chart-prob" role="img" aria-label="Gráfico de linhas: chance de Top 5 caiu de 80,8% na 6ª rodada para menos de 0,1% na 34ª; risco de rebaixamento teve pico de 15,1% na 24ª rodada"></svg></div>
+    <div class="so3d"><div class="g3 alto" id="traj3d"></div><p class="g3-i" id="traj-info" aria-live="polite">Toque numa rodada para ver as duas chances.</p></div>
+    <div class="scroll so2d"><svg id="chart-prob" role="img" aria-label="Gráfico de linhas: chance de Top 5 caiu de 80,8% na 6ª rodada para menos de 0,1% na 34ª; risco de rebaixamento teve pico de 15,1% na 24ª rodada"></svg></div>
     <p class="caption">Fonte: Modelo ValorFinal (fotografias por rodada, 20.000 simulações). Rodadas 1 a 5 não têm fotografia publicada.</p>
   </figure>
 
@@ -694,7 +713,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
       <thead><tr><th>Técnico</th><th>Período</th><th class="n">Jogos</th><th>Campanha</th><th class="n">Aprov.</th><th>Saída / situação</th></tr></thead>
       <tbody>
         <tr><td><strong>Hernán Crespo</strong></td><td>até 9 mar</td><td class="n">14</td><td>8V 2E 4D · 20 GP, 17 GC · Brasileirão: 4 rodadas, invicto</td><td class="n">62%</td><td>Demitido após queda na semifinal do Paulistão e desgaste interno</td></tr>
-        <tr><td><strong>Roger Machado</strong></td><td>10 mar – 13 mai</td><td class="n">17</td><td>7V 4E 6D · 20 GP, 16 GC</td><td class="n">49%</td><td>Demitido após 3 a 1 para o Juventude (Copa do Brasil, 5ª fase)</td></tr>
+        <tr><td><strong>Roger Machado</strong></td><td>10 mar – 13 mai</td><td class="n">17</td><td>7V 4E 6D · 20 GP, 17 GC</td><td class="n">49%</td><td>Demitido após 3 a 1 para o Juventude (Copa do Brasil, 5ª fase)</td></tr>
         <tr><td><strong>Dorival Júnior</strong></td><td>15 mai – 3 dez</td><td class="n">28</td><td>8V 10E 10D · 30 GP, 30 GC</td><td class="n">40%</td><td>Anunciou a saída em 26/11; Rafael Guanaes assume em 2027</td></tr>
       </tbody>
     </table>
@@ -803,7 +822,8 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
 
   <figure class="fig" style="margin-inline:0">
     <div class="fig-head"><span class="fig-title">Gols por faixa de minuto</span><span class="legend"><span><i class="sq" style="background:var(--win)"></i>Marcados</span><span><i class="sq" style="background:var(--loss)"></i>Sofridos</span></span></div>
-    <div class="scroll"><svg id="minchart" role="img" aria-label="Gols marcados e sofridos por faixa de 15 minutos"></svg></div>
+    <div class="so3d"><div class="g3" id="min3d"></div><p class="g3-i" id="min-info" aria-live="polite"></p></div>
+    <div class="scroll so2d"><svg id="minchart" role="img" aria-label="Gols marcados e sofridos por faixa de 15 minutos"></svg></div>
     <p class="caption">Acréscimos de cada tempo contam na última faixa do tempo. Marcados: 5, 6, 10, 5, 11, 7. Sofridos: 4, 5, 9, 13, 3, 9.</p>
   </figure>
 
@@ -860,13 +880,19 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
     <label class="shchk"><input type="checkbox" id="sh-gol"> Só gols</label>
   </div>
   <p class="small muted" id="sh-games" aria-live="polite"></p>
-  <div class="shotgrid">
-    <figure class="fig shotfig"><div class="fig-head"><span class="fig-title">Finalizações do São Paulo</span></div><div class="shotwrap"><svg id="shots-us" viewBox="0 0 100 66" role="img" aria-label="Mapa de finalizações do São Paulo"></svg></div><div class="shotstats" id="ss-us"></div></figure>
-    <figure class="fig shotfig"><div class="fig-head"><span class="fig-title">Finalizações dos adversários</span></div><div class="shotwrap"><svg id="shots-op" viewBox="0 0 100 66" role="img" aria-label="Mapa de finalizações dos adversários"></svg></div><div class="shotstats" id="ss-op"></div></figure>
+  <div class="shotgrid so2d">
+    <figure class="fig shotfig"><div class="fig-head"><span class="fig-title">Finalizações do São Paulo</span></div><div class="shotwrap"><svg id="shots-us" viewBox="0 0 100 66" role="img" aria-label="Mapa de finalizações do São Paulo"></svg></div></figure>
+    <figure class="fig shotfig"><div class="fig-head"><span class="fig-title">Finalizações dos adversários</span></div><div class="shotwrap"><svg id="shots-op" viewBox="0 0 100 66" role="img" aria-label="Mapa de finalizações dos adversários"></svg></div></figure>
   </div>
-  <div class="legend" style="margin-top:6px"><span><i class="sq" style="background:var(--goal)"></i>Gol</span><span><i class="sq" style="background:#fff;border:1px solid var(--line)"></i>No alvo</span><span><i class="sq" style="background:rgba(255,255,255,.45);border:1px solid var(--line)"></i>Fora ou bloqueado</span><span>Tamanho do ponto = xG</span><span>Passe o mouse ou toque num ponto para ver o lance</span></div>
-  <div class="shot-detail" id="sh-detail" aria-live="polite">Selecione um chute no mapa para ver rodada, minuto, autor, jogada e xG.</div>
-  <p class="read" style="margin-top:14px">Os dois mapas são parecidos em volume (510 chutes a favor, 486 contra) e em qualidade média (0,10 de xG por chute nos dois lados). A diferença está na conversão e no mando: em casa o São Paulo cedeu pouco (19,8 de xG em 19 jogos); fora, cedeu 27,8 em 19 e converteu só 71% do que criou. Use os filtros para comparar mando, adversário e tipo de jogada.</p>
+  <div class="legend so2d" style="margin-top:6px"><span><i class="sq" style="background:var(--goal)"></i>Gol</span><span><i class="sq" style="background:#fff;border:1px solid var(--line)"></i>No alvo</span><span><i class="sq" style="background:rgba(255,255,255,.45);border:1px solid var(--line)"></i>Fora ou bloqueado</span><span>Tamanho do ponto = xG</span><span>Passe o mouse ou toque num ponto para ver o lance</span></div>
+  <div class="sangra campo-w">
+    <div class="modos so3d" role="group" aria-label="Câmera"><button type="button" data-foco="tudo" aria-pressed="true">Campo inteiro</button><button type="button" data-foco="nos" aria-pressed="false">Ataque do São Paulo</button><button type="button" data-foco="eles" aria-pressed="false">Ataque dos adversários</button></div>
+    <div class="so3d" id="campo3d"></div>
+    <p class="v3-ler so3d">Quanto mais alta a coluna, maior o xG. Cor viva e curva até a rede: gol.</p>
+  <div class="shot-detail" id="sh-detail" aria-live="polite">Toque num chute para ver rodada, minuto, autor, jogada e xG.</div>
+    <div class="dupla"><div><h4><i style="background:#ff2b45"></i>São Paulo</h4><div class="shotstats" id="ss-us"></div></div><div><h4><i style="background:#fff"></i>Adversários</h4><div class="shotstats" id="ss-op"></div></div></div>
+  </div>
+  <p class="read" style="margin-top:14px">Os dois ataques são parecidos em volume (510 chutes a favor, 486 contra) e em qualidade média (0,10 de xG por chute nos dois lados). A diferença está na conversão e no mando: em casa o São Paulo cedeu pouco (19,8 de xG em 19 jogos); fora, cedeu 27,8 em 19 e converteu só 71% do que criou. Use os filtros para comparar mando, adversário e tipo de jogada.</p>
 
   <h3 style="margin-top:22px">Finalizações por tipo de jogada</h3>
   <div class="scroll"><table class="num sitab"><thead><tr><th>Jogada</th><th class="n">Chutes SPFC</th><th class="n">xG</th><th class="n">Gols</th><th class="n">Chutes adv.</th><th class="n">xG</th><th class="n">Gols</th></tr></thead><tbody>
@@ -883,8 +909,9 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
   <h2 id="s-janelas">Quando o jogo vira e o que as trocas mudam</h2>
   <div class="read"><p id="jan-txt"></p></div>
   <figure class="fig" style="margin-inline:0">
-    <div class="fig-head"><span class="fig-title">xG criado e cedido por janela de 15 minutos</span><div class="legend"><span><i class="sq" style="background:var(--win)"></i>xG a favor</span><span><i class="sq" style="background:var(--loss)"></i>xG contra</span><span>Número acima da barra: gols</span></div></div>
-    <div class="scroll"><svg id="janchart" role="img" aria-label="xG a favor e contra por janela de 15 minutos"></svg></div>
+    <div class="fig-head"><span class="fig-title">xG criado e cedido por janela de 15 minutos</span><div class="legend"><span><i class="sq" style="background:var(--win)"></i>xG a favor</span><span><i class="sq" style="background:var(--loss)"></i>xG contra</span><span class="so2d">Número acima da barra: gols</span><span class="so3d">Número acima da barra: xG. Toque para ver os gols</span></div></div>
+    <div class="so3d"><div class="g3" id="jan3d"></div><p class="g3-i" id="jan-info" aria-live="polite"></p></div>
+    <div class="scroll so2d"><svg id="janchart" role="img" aria-label="xG a favor e contra por janela de 15 minutos"></svg></div>
     <p class="caption">xG somado de todas as finalizações do Brasileirão (SofaScore). Acréscimos contam na última janela de cada tempo.</p>
   </figure>
   <h3 style="margin-top:28px">Antes e depois da primeira substituição</h3>
@@ -940,8 +967,9 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
     <div><span>Pontos por jogo</span><b>1,11 × 1,55</b><em>correndo mais × correndo menos</em></div>
   </div>
   <figure class="fig" id="fig-gps" style="margin-inline:0">
-    <div class="fig-head"><span class="fig-title">Distância total por jogo (km)</span><span class="legend"><span><i style="background:var(--s-lib)"></i>São Paulo</span><span><i style="background:var(--faint)"></i>Adversário</span></span></div>
-    <div class="scroll"><svg id="gpsteam" role="img" aria-label="Distância percorrida por jogo, São Paulo contra adversário"></svg></div>
+    <div class="fig-head"><span class="fig-title">Distância total por jogo (km)</span><span class="legend"><span><i class="sq" style="background:var(--brand)"></i>São Paulo</span><span><i style="background:var(--faint)"></i>Adversário</span></span></div>
+    <div class="g3 so3d" id="gps3d"></div>
+    <div class="scroll so2d"><svg id="gpsteam" role="img" aria-label="Distância percorrida por jogo, São Paulo contra adversário"></svg></div>
     <p class="caption" id="gpsinfo">Toque num jogo para ver o placar e as distâncias. Rodadas sem rastreamento aparecem vazias.</p>
   </figure>
   <div class="grid2" style="margin-top:18px">
@@ -1012,7 +1040,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
     <div>
       <h3>Saldo com o jogador × sem ele</h3>
       <div class="sysdiff" id="onoff"></div>
-      <p class="caption">Valor = saldo por 90 com ele menos saldo por 90 sem ele. Abaixo do nome, os gols marcados e sofridos com ele em campo.</p>
+      <p class="caption">Valor = saldo por 90 com ele menos saldo por 90 sem ele, com uma casa decimal. Mínimo de 450 minutos. Abaixo do nome, os gols marcados e sofridos com ele em campo.</p>
     </div>
     <div class="read">
       <h3>O que aparece</h3>
@@ -1102,6 +1130,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
   <span class="eyebrow"><b>4.1</b> · O ano em 60 jogos</span>
   <h2 id="s-ano">A Sul-Americana foi a melhor campanha do ano</h2>
   <div class="read"><p>Somando Paulistão, Copa do Brasil, Sul-Americana e Brasileirão, o São Paulo jogou 60 vezes em 2026: 23 vitórias, 16 empates e 21 derrotas, 71 gols marcados e 66 sofridos, 47% dos pontos. Nenhuma competição terminou com taça. A Sul-Americana teve o melhor aproveitamento e a melhor defesa: cinco gols sofridos em dez jogos.</p></div>
+  <div class="sangra so3d"><div id="est60"></div><p class="v3-info" id="est60-info" aria-live="polite">Toque num setor para ver o jogo.</p><p class="v3-ler">Cada setor é um jogo e cada degrau, um ponto, em todas as competições.</p></div>
   <div class="cups">
     <div class="cup"><div class="st">Paulistão</div><div class="ph">Semifinal</div><div class="ln num"><strong>10 jogos</strong> · 5V 1E 4D · 14:15 · 53%</div><p>Eliminado pelo Palmeiras (1 a 2). Passou pelo Bragantino fora nas quartas.</p></div>
     <div class="cup"><div class="st">Copa do Brasil</div><div class="ph">5ª fase</div><div class="ln num"><strong>2 jogos</strong> · 1V 0E 1D · 2:3 · 50%</div><p>Venceu o Juventude em casa e perdeu a volta por 3 a 1. A queda derrubou Roger Machado.</p></div>
@@ -1389,9 +1418,10 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
   function fmt(v){return v<0.1?'<0,1':String(v).replace('.',',');}
 
   /* ---- Chart 1: probabilities ---- */
-  var rounds=[];for(var r=6;r<=34;r++)rounds.push(r);
+  var rounds=[];for(var r=6;r<=34;r++)rounds.push(r);window.RXPROB={rounds:rounds};
   var lib=[80.8,70.2,57.9,56.1,67.9,54.8,41.2,51.0,49.5,42.2,31.1,26.2,16.1,8.1,8.2,8.4,4.9,3.1,0.8,1.8,3.7,2.0,3.0,0.2,0.4,1.0,0.9,0.1,0.05];
   var z4=[0.3,0.6,1.3,1.4,0.4,1.0,1.7,0.7,1.1,2.0,3.6,3.8,6.9,10.1,8.2,8.2,11.3,11.8,15.1,7.7,2.6,4.1,1.3,4.8,1.0,0.05,0.05,0.1,0.05];
+  RXPROB.lib=lib;RXPROB.z4=z4;
   var svg=document.getElementById('chart-prob');
   var W=980,H=340,m={l:44,r:120,t:22,b:40};
   svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width','100%');svg.style.minWidth='640px';
@@ -1424,16 +1454,20 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
   hit.addEventListener('mouseleave',function(){cross.setAttribute('visibility','hidden');hideTip();});
 
   /* ---- Matrix ---- */
-  var M=[['Flamengo',1,'V 2–1','E 1–1'],['Palmeiras',2,'D 0–1','D 0–2'],['Cruzeiro',3,'V 4–1','D 0–2'],['Fluminense',4,'P 19/11','D 1–2'],['Athletico-PR',5,'D 1–2','P 02/12'],['Bahia',6,'E 2–2','D 2–3'],['Atlético-MG',7,'V 2–0','D 0–1'],['Bragantino',8,'V 2–1','V 2–1'],['Santos',9,'D 1–2','E 1–1'],
-    ['Botafogo',11,'E 1–1','P 23/11'],['Coritiba',12,'E 1–1','V 1–0'],['Vasco',13,'V 1–0','D 1–2'],['Mirassol',14,'V 1–0','E 1–1'],['Vitória',15,'V 2–1','D 0–2'],['Internacional',16,'V 1–0','E 1–1'],['Corinthians',17,'E 0–0','D 2–3'],['Grêmio',18,'V 2–0','D 1–2'],['Remo',19,'P 28/11','D 0–1'],['Chapecoense',20,'V 2–0','D 0–1']];
+  function matriz(){
+  var CURTO={'RB Bragantino':'Bragantino','Athletico':'Athletico-PR'},TB=window.TABELA||[],GG=(window.SOFA||{}).G||[],meu=(TB.filter(function(r){return r[1]==='São Paulo';})[0]||[20])[0];
+  function pl(o,m){var g=GG.filter(function(x){return x[3]===o&&x[2]===m;})[0];if(!g)return 'P a jogar';return (g[4]>g[5]?'V ':g[4]===g[5]?'E ':'D ')+g[4]+'–'+g[5];}
+  var M=TB.filter(function(r){return r[1]!=='São Paulo';}).map(function(r){return [CURTO[r[1]]||r[1],r[0],pl(r[1],1),pl(r[1],0)];});
   var pv={V:3,E:1,D:0,P:0};
   var tb=document.querySelector('#matrix tbody');
-  M.forEach(function(row){var tr=document.createElement('tr');if(row[1]===11)tr.className='cut';
+  M.forEach(function(row){var tr=document.createElement('tr');if(row[1]===meu+1)tr.className='cut';
     var pts=0,pl=0;function c(s){var k=s[0];if(k!=='P'){pts+=pv[k];pl+=3;}return '<span class="cell '+k+'"><b>'+(k==='P'?'·':k)+'</b>'+s.slice(2)+'</span>';}
     var h=c(row[2]),a=c(row[3]);
     var zone=row[1]<=5?'Liberta':row[1]>=17?'Z4':'';
     tr.innerHTML='<td class="num mono">'+row[1]+'º</td><td><strong>'+row[0]+'</strong> <span class="zone">'+zone+'</span></td><td>'+h+'</td><td>'+a+'</td><td class="n">'+pts+'/'+pl+'</td>';
     tb.appendChild(tr);});
+  }
+  window.RXMATRIZ=matriz;
 
   if(document.getElementById('fixtures')){
   /* ---- Fixtures ---- */
@@ -1463,10 +1497,14 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
 
 })();
 </script>
-<script src="data/dados.js?v=38-202612151000"></script>
-<script src="data/notas.js?v=38-202612151000"></script>
-<script src="data/escalacoes.js?v=38-202612151000"></script>
-<script src="data/previsoes.js?v=38-202612151000"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="visual/cena3d.js?v=38-202612212345"></script>
+<script src="data/dados.js?v=38-202612212345"></script>
+<script src="data/ano.js?v=38-202612212345"></script>
+<script>RXMATRIZ();</script>
+<script src="data/notas.js?v=38-202612212345"></script>
+<script src="data/escalacoes.js?v=38-202612212345"></script>
+<script src="data/previsoes.js?v=38-202612212345"></script>
 <script>window.RX_CONTADOR=''; /* código da conta GoatCounter, ex.: 'raio-x-spfc' */</script>
 <script>
 /* ===== Jogadores (dados SofaScore, Série A 2026) ===== */
@@ -1592,7 +1630,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
     html+='<div class="ptiles"><div><span>Nota</span><b>'+br(s.rating,2)+'</b></div><div><span>Gols</span><b>'+s.goals+'</b></div><div><span>Assist.</span><b>'+s.assists+'</b></div><div><span>Min/jogo</span><b>'+Math.round(s.minutesPlayed/s.appearances)+'</b></div></div>';
     var note=NOTES[p.name]||(p.name+' somou '+thou(s.minutesPlayed)+' minutos em '+s.appearances+' jogos, com nota média '+br(s.rating,2)+'. Ainda tem minutos de menos para conclusões firmes; os números abaixo servem de referência para a próxima temporada.');
     html+='<div class="verdict"><span class="eyebrow">Leitura do analista</span><p>'+note+'</p></div>';
-    html+='<div class="pgrid"><div class="pcard"><h3>Mapa de calor da temporada</h3><canvas id="heat" aria-label="Mapa de calor de '+esc(p.name)+'"></canvas><div class="heat-legend"><span>← defesa</span><span>ataque →</span></div><p class="small muted">Presença maior '+zone(p.hm)+'. Lado direito do São Paulo embaixo.</p></div>';
+    html+='<div class="pgrid"><div class="pcard"><h3>Mapa de calor da temporada</h3><div class="g3 so3d" id="heat3d"></div><canvas class="so2d" id="heat" aria-label="Mapa de calor de '+esc(p.name)+'"></canvas><div class="heat-legend"><span>← defesa</span><span>ataque →</span></div><p class="small muted">Presença maior '+zone(p.hm)+'. Lado direito do São Paulo embaixo.</p></div>';
     // splits
     var splits=[];function sp(label,f){var a=played.filter(f).map(function(r){return r.e.r;});if(a.length>=2)splits.push({l:label,v:avg(a),n:a.length});}
     var roleName={G:'Como goleiro',D:'Como defensor',M:'Como meio-campista',F:'Como atacante'};
@@ -1606,7 +1644,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
     groups.forEach(function(gp){if(!gp.length)return;var mx=Math.max.apply(null,gp.map(function(o){return o.v;}));html+='<div class="splitg">';gp.forEach(function(o){var w=Math.max(4,(o.v-5.5)/(8.5-5.5)*100);var top=gp.length>1&&o.v===mx;html+='<div class="split'+(top?' top':'')+'"><span class="sl">'+o.l+' <em>'+o.n+' j</em></span><span class="sb"><i style="width:'+w+'%"></i></span><b>'+br(o.v,2)+'</b></div>';});html+='</div>';});
     html+='</div></div>';
     // ratings by round
-    html+='<div class="pcard wide"><h3>Nota jogo a jogo</h3><div class="scroll"><svg id="rchart" role="img" aria-label="Notas por rodada"></svg></div><p class="small muted" id="rinfo">Toque numa barra para ver o jogo.</p></div>';
+    html+='<div class="pcard wide"><h3>Nota jogo a jogo</h3><div class="g3 so3d" id="nota3d"></div><div class="scroll so2d"><svg id="rchart" role="img" aria-label="Notas por rodada"></svg></div><p class="small muted" id="rinfo">Toque numa barra para ver o jogo.</p></div>';
     // best game
     if(best){var g=best.g;html+='<div class="pcard best"><h3>Melhor jogo</h3><div class="bg-row"><div class="bg-rate">'+br(best.e.r,1)+'</div><div><div class="bg-title">'+(g.home?'São Paulo '+g.gf+' x '+g.ga+' '+esc(g.opp):esc(g.opp)+' '+g.ga+' x '+g.gf+' São Paulo')+'</div><div class="small muted">'+g.rd+'ª rodada · '+new Date(g.ts*1000).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})+' · '+best.e.min+' min · '+g.form+'</div>'+(best.goals.length?'<div class="small">'+best.goals.length+(best.goals.length>1?' gols':' gol')+' no jogo</div>':'')+(best.ast.length?'<div class="small">'+best.ast.length+(best.ast.length>1?' assistências':' assistência')+'</div>':'')+'</div></div>';
       var worst=played.filter(function(r){return r.e.min>=45;}).sort(function(a,b){return a.e.r-b.e.r;})[0];
@@ -1615,7 +1653,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
     // goals
     var myGoals=[],myAst=[];R.forEach(function(r){r.goals.forEach(function(x){myGoals.push({r:r,x:x});});r.ast.forEach(function(x){myAst.push({r:r,x:x});});});
     html+='<div class="pcard'+(myGoals.length?' wide':'')+'"><h3>'+(p.pos==='G'?'Participações em gols':'Gols e assistências')+'</h3>';
-    if(myGoals.length){html+='<div class="gwrap"><svg id="gmap" viewBox="0 0 100 62" role="img" aria-label="Local dos gols"></svg><ol class="glist">';
+    if(myGoals.length){html+='<div class="gwrap"><div class="g3 alto so3d" id="gol3d"></div><svg class="so2d" id="gmap" viewBox="0 0 100 62" role="img" aria-label="Local dos gols"></svg><ol class="glist">';
       myGoals.forEach(function(o,k){var g=o.r.g;html+='<li><span class="gn">'+(k+1)+'</span><div><b>'+g.rd+'ª · '+(g.home?'vs ':'@ ')+esc(g.opp)+' · '+o.x.t+'′</b><span>'+goalText(o.x)+(o.x.xg!==null?' xG '+br(o.x.xg,2)+'.':'')+' Final: '+(g.home?g.gf+' x '+g.ga:g.ga+' x '+g.gf)+'.</span></div></li>';});html+='</ol></div>';
       var hd=s.headedGoals||0,lf=s.leftFootGoals||0,rf=s.rightFootGoals||0;html+='<p class="small muted">Perfil: '+rf+' de pé direito, '+lf+' de pé esquerdo, '+hd+' de cabeça'+(s.penaltyGoals?', '+s.penaltyGoals+' de pênalti':'')+(s.goalsFromOutsideTheBox?', '+s.goalsFromOutsideTheBox+' de fora da área':'')+'. Gols esperados no ano: '+br(s.expectedGoals,2)+'.</p>';}
     else html+='<p class="small muted">Sem gols na Série A 2026'+(s.expectedGoals?' (xG acumulado: '+br(s.expectedGoals,2)+')':'')+'.</p>';
@@ -1628,8 +1666,8 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
     html+='<div class="pcard wide"><h3>Físico · GPS</h3>';
     if(gpsRows.length&&gmin>0&&p.pos!=='G'){
       html+='<div class="gps-tiles"><div><span>Distância total</span><b>'+br(gkm,1)+' km</b><em>em '+gpsRows.length+' jogos rastreados</em></div><div><span>Média por 90 min</span><b>'+br(gkm/gmin*90,2)+' km</b><em>'+(grk>=0?grk+1+'º de '+GPOOL.length+' no elenco':'menos de 450 min rastreados')+'</em></div><div><span>Média por jogo</span><b>'+br(gkm/gpsRows.length,2)+' km</b><em>'+Math.round(gmin/gpsRows.length)+' min por jogo</em></div><div><span>Sprints · vel. máx.</span><b>'+gspr+'</b><em>'+br(gspr/gmin*90,1)+' por 90 · '+br(gtop,1)+' km/h</em></div></div>';
-      html+='<div class="scroll"><svg id="gchart" role="img" aria-label="Distância por jogo"></svg></div><p class="small muted" id="ginfo">Barra azul: jogo de 85 minutos ou mais. Cinza: jogo parcial. Toque numa barra para ver detalhes.</p>';
-      html+='<p class="small muted">'+(gpsBest?'Maior distância: '+br(gpsBest.km,2)+' km contra '+esc(gpsBest.opp)+' ('+gpsBest.rd+'ª rodada). ':'')+'Alta intensidade (corrida rápida + sprint): '+br(ghi,1)+' km no ano. O rastreamento cobre 29 das 34 rodadas.</p>';
+      html+='<div class="g3 so3d" id="km3d"></div><div class="scroll so2d"><svg id="gchart" role="img" aria-label="Distância por jogo"></svg></div><p class="small muted" id="ginfo">Barra colorida: jogo de 85 minutos ou mais. Cinza: jogo parcial. Toque numa barra para ver detalhes.</p>';
+      html+='<p class="small muted">'+(gpsBest?'Maior distância: '+br(gpsBest.km,2)+' km contra '+esc(gpsBest.opp)+' ('+gpsBest.rd+'ª rodada). ':'')+'Alta intensidade (corrida rápida + sprint): '+br(ghi,1)+' km no ano. O rastreamento cobre '+GPS.games.filter(function(t){return t.split('#')[1];}).length+' das '+NR+' rodadas.</p>';
     } else html+='<p class="small muted">'+(p.pos==='G'?'O SofaScore não rastreia a distância dos goleiros na maior parte dos jogos.':'Sem jogos com rastreamento de distância para este jogador.')+'</p>';
     html+='</div>';
     // stats
@@ -1640,6 +1678,12 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
     html+='</div>';
     document.getElementById('prep').innerHTML=html;
     heatCv=document.getElementById('heat');heatHm=p.hm;drawHeat(heatCv,heatHm);
+    // cenas 3D da ficha (visual/pagina.js)
+    var nt=[],kk=[];for(var z=1;z<=NR;z++){(function(z){var r=R.find(function(o){return o.g.rd===z;}),k=gpsRows.find(function(o){return o.rd===z;});
+      nt.push(r&&r.e.r!==null?{nota:r.e.r,gols:r.goals.length,txt:z+'ª rodada: '+(r.g.home?'São Paulo '+r.g.gf+' x '+r.g.ga+' '+r.g.opp:r.g.opp+' '+r.g.ga+' x '+r.g.gf+' São Paulo')+'. Nota '+br(r.e.r,1)+' em '+r.e.min+' min'+(r.goals.length?', '+r.goals.length+(r.goals.length>1?' gols':' gol'):'')+'.'}:null);
+      kk.push(k?{km:k.km,cheio:k.min>=85,txt:z+'ª rodada, '+k.opp+(k.home?' em casa':' fora')+': '+br(k.km,2)+' km em '+k.min+' min'+(k.top?', máxima de '+br(k.top,1)+' km/h':'')+'.'}:null);})(z);}
+    window.RXJ={nome:p.name,hm:p.hm,notas:nt,km:kk,gols:myGoals.map(function(o,k){return {x:o.x.x,y:o.x.y,xg:o.x.xg||0.1,gol:true,nos:true,n:k+1};}).filter(function(o){return o.x!==null;})};
+    if(window.RXP)RXP.jogador(RXJ);
     // rating chart
     var svg=document.getElementById('rchart'),W=660,H=170,m={l:28,r:8,t:14,b:24},iw=W-m.l-m.r,ih=H-m.t-m.b;svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width','100%');svg.style.minWidth='520px';
     function Y(v){return m.t+ih-(v-5.5)/(10-5.5)*ih;}
@@ -1670,6 +1714,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
   try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(heatCv)drawHeat(heatCv,heatHm);});}catch(e){}
 
 
+  window.RXGPS=GP;
   /* ---- team GPS ---- */
   (function(){var sv=document.getElementById('gpsteam');if(!sv)return;var W=860,H=230,m={l:34,r:8,t:16,b:26},iw=W-m.l-m.r,ih=H-m.t-m.b;sv.setAttribute('viewBox','0 0 '+W+' '+H);sv.setAttribute('width','100%');sv.style.minWidth='620px';
     function Y(v){return m.t+ih-(v-60)/(120-60)*ih;}[60,80,100,120].forEach(function(v){el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:'var(--line-soft)'},sv);var t=el('text',{x:m.l-6,y:Y(v)+4,'text-anchor':'end','font-size':10},sv);t.textContent=v;});
@@ -1785,9 +1830,9 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
   function who(s){return s.us==='1'?(s.pl>=0&&PN[s.pl]?PN[s.pl]:'São Paulo'):'Adversário';}
   function desc(s){var g=GAMES[s.rd]||{};var pl=g.home?'São Paulo '+g.gf+' x '+g.ga+' '+g.opp:g.opp+' '+g.ga+' x '+g.gf+' São Paulo';
     return '<b>'+(TN[s.t]||'Chute')+' · '+who(s)+'</b><span>'+s.rd+'ª rodada · '+pl+' · '+s.min+'′</span><span>'+(BPN[s.bp]||'')+' · '+(SITN[s.sit]||'')+' · xG '+br(s.xg,2)+' · '+(s.x<=17?'dentro da área':'fora da área')+'</span>';}
-  var det=document.getElementById('sh-detail'),sel=null;
-  function pick(s,c){if(sel)sel.classList.remove('on');sel=c;if(c)c.classList.add('on');det.innerHTML=s?desc(s):'Selecione um chute no mapa para ver rodada, minuto, autor, jogada e xG.';}
-  function draw(){pick(null,null);[['1','shots-us','ss-us'],['0','shots-op','ss-op']].forEach(function(cfg){var sv=document.getElementById(cfg[1]);if(!sv)return;pitch(sv);
+  var det=document.getElementById('sh-detail'),sel=null;window.RXDESC=function(s){pick(s,null);};
+  function pick(s,c){if(sel)sel.classList.remove('on');sel=c;if(c)c.classList.add('on');det.innerHTML=s?desc(s):'Toque num chute para ver rodada, minuto, autor, jogada e xG.';}
+  function draw(){pick(null,null);window.RXSH=SH.filter(pass);if(window.RXP)RXP.chutes(RXSH);[['1','shots-us','ss-us'],['0','shots-op','ss-op']].forEach(function(cfg){var sv=document.getElementById(cfg[1]);if(!sv)return;pitch(sv);
     var list=SH.filter(function(s){return s.us===cfg[0]&&pass(s);});
     list.sort(function(a,b){return (a.t==='g')-(b.t==='g')||b.xg-a.xg;});
     var n=0,ot=0,xg=0,g=0,box=0;
@@ -1804,9 +1849,14 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
   var gchk=document.getElementById('sh-gol');if(gchk)gchk.addEventListener('change',function(){F.gol=gchk.checked;draw();});
   draw();
   // on/off
-  var OO=[['Lucas Moura',1.20,'13:7','551 min'],['Luciano',0.93,'30:23',''],['Sabino',0.90,'29:22',''],['Marcos Antônio',0.78,'27:21',''],['Jonathan Calleri',0.76,'32:27',''],['Iago Borduchi',0.62,'10:6','798 min'],['Lucas Ramon',0.37,'21:18',''],['Ferreirinha',0.15,'12:11',''],['Robert Arboleda',0.12,'20:19',''],['Artur',0.00,'23:23',''],['Danielzinho',0.00,'18:18',''],['Rafael Tolói',0.00,'10:10',''],['Damián Bobadilla',-0.12,'26:27',''],['Newton',-0.14,'7:8',''],['Enzo Díaz',-0.14,'12:13',''],['Cauly',-0.17,'7:8',''],['Pedro Lima',-0.42,'6:8','521 min'],['Wendell',-0.61,'17:22',''],['Pablo Maia',-0.73,'15:21','']];
-  var oo=document.getElementById('onoff');if(oo){var h='';OO.forEach(function(r){var w=Math.min(50,Math.abs(r[1])/1.2*50);var sl=r[0].normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
-    h+='<a class="sd-row" href="#j-'+sl+'"><span class="sd-n">'+r[0]+'</span><span class="sd-bar"><i class="'+(r[1]>=0?'pos':'neg')+'" style="width:'+w+'%"></i></span><span class="sd-v">'+(r[1]>0?'+':r[1]<0?'−':'')+br(Math.abs(r[1]),2)+'</span><span class="sd-d">'+r[2].replace(':',' a ')+' com ele'+(r[3]?' · '+r[3]:'')+'</span></a>';});oo.innerHTML=h;}
+  var OO=(window.SOFA.P||[]).map(function(p,i){if(p[1]==='G')return null;var on=[0,0,0],off=[0,0,0];
+    SOFA.G.forEach(function(g){var e=(g[7]||'').split(' ').map(function(t){return t.split(':');}).filter(function(q){return +q[0]===i;})[0],a=-1,b=-1;
+      if(e&&+e[3]>0){if(e[4]==='1'){a=90-e[3];b=99;}else{a=0;b=+e[3]>=90?99:+e[3];}}
+      var d=b<0?0:Math.min(90,b)-a;on[2]+=d;off[2]+=90-d;
+      SH.forEach(function(s){if(s.t==='g'&&s.rd===g[0])(b>=0&&s.min>=a&&s.min<=b?on:off)[s.us==='1'?0:1]++;});});
+    return on[2]<450?null:[p[0],(on[0]-on[1])/on[2]*90-(off[0]-off[1])/off[2]*90,on[0]+':'+on[1],on[2]<1100?on[2]+' min':''];}).filter(Boolean).sort(function(a,b){return b[1]-a[1];});
+  var oo=document.getElementById('onoff');if(oo){var h='';OO.forEach(function(r){var w=Math.min(50,Math.abs(r[1])/0.9*50);var sl=r[0].normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    h+='<a class="sd-row" href="#j-'+sl+'"><span class="sd-n">'+r[0]+'</span><span class="sd-bar"><i class="'+(r[1]>=0?'pos':'neg')+'" style="width:'+w+'%"></i></span><span class="sd-v">'+(Math.abs(r[1])<.05?'':r[1]>0?'+':'−')+br(Math.abs(r[1]),1)+'</span><span class="sd-d">'+r[2].replace(':',' a ')+' com ele'+(r[3]?' · '+r[3]:'')+'</span></a>';});oo.innerHTML=h;}
 })();
 
 </script>
@@ -1927,7 +1977,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
     document.getElementById('pl-c').textContent=hh;
     document.getElementById('pl-r').innerHTML='<span>'+a+'</span><span>'+b+'</span>';
     pc.setAttribute('aria-label','Próximo jogo: '+nx.rd+'ª rodada, '+dd+' às '+hh+', '+a+' x '+b);}
-  else if(pc){var TB=(window.TABELA||[]).filter(function(r){return r[1]==='São Paulo';})[0];
+  else if(pc){pc.classList.add('fim');var TB=(window.TABELA||[]).filter(function(r){return r[1]==='São Paulo';})[0];
     document.getElementById('pl-c').textContent='FIM';
     document.getElementById('pl-r').innerHTML='<span>SÃO PAULO</span><span>'+(TB?TB[0]+'º · '+TB[8]+' PTS':'TEMPORADA 2026')+'</span>';
     pc.setAttribute('aria-label','Temporada encerrada'+(TB?': São Paulo em '+TB[0]+'º com '+TB[8]+' pontos':''));}
@@ -1942,3 +1992,6 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
 /* Contador de visitas (GoatCounter, sem cookies). Só conta no site público e só se RX_CONTADOR tiver o código da conta. */
 (function(){var c=window.RX_CONTADOR;if(!c||!/github\.io$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://'+c+'.goatcounter.com/count');document.body.appendChild(s);})();
 </script>
+<script src="visual/pagina.js?v=38-202612212345"></script>
+</body>
+</html>
