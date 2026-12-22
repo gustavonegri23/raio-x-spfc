@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Raio-X Tricolor 2026</title>
-<meta name="claude:search" content="Relatório de análise de desempenho independente de um clube de futebol no Brasileirão 2026, com capa e quatro capítulos: temporada, diagnóstico, elenco e balanço com plano para 2027. Visual vermelho, preto e branco com gráficos em 3D: um estádio em que cada setor é um jogo e cada degrau um ponto, campo com todas as finalizações, mapas de calor em relevo e ficha de cada jogador.">
+<meta name="claude:search" content="Relatório de análise de desempenho independente de um clube de futebol no Brasileirão 2026, com capa e quatro capítulos: temporada, diagnóstico, elenco e balanço com plano para 2027. Visual vermelho, preto e branco com gráficos em 3D: um estádio em que cada setor é um jogo e cada anel um ponto, campo com todas as finalizações, mapas de calor em relevo e ficha de cada jogador.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Análise de desempenho independente do São Paulo FC no Brasileirão 2026, atualizada a cada rodada. Por Gustavo Negri Tavares.">
 <meta property="og:type" content="article">
@@ -561,7 +561,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
 .nw .src{font-size:12px;color:var(--muted);margin-top:8px}
 .nw .src a{color:inherit}
 </style>
-<link rel="stylesheet" href="visual/estilo.css?v=38-202612212345">
+<link rel="stylesheet" href="visual/estilo.css?v=38-202612212355">
 </head>
 <body>
 
@@ -595,7 +595,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
         <div class="so3d">
           <div class="modos" role="group" aria-label="Como dividir o estádio"><button type="button" data-modo="mando" aria-pressed="true">Casa e fora</button><button type="button" data-modo="turno" aria-pressed="false">Por turno</button><button type="button" data-modo="tabela" aria-pressed="false">Pelo adversário</button></div>
           <p class="v3-info" id="est-info" aria-live="polite">Toque num setor para ver o jogo. Arraste para girar.</p>
-          <p class="v3-ler">Cada setor é um jogo do Brasileirão e cada degrau, um ponto. A vitória enche os três, o empate enche um e a derrota deixa a arquibancada vazia.</p>
+          <p class="v3-ler">Cada setor é um jogo do Brasileirão e cada anel vermelho, um ponto. A vitória acende os três anéis, o empate acende um e a derrota apaga o setor inteiro.</p>
         </div>
         <p class="lede">O São Paulo terminou o Brasileirão em 11º, com 49 pontos e vaga na fase de grupos da Sul-Americana de 2027. Na tabela só de mandantes seria o 5º; na de visitantes, o 16º. Somando Paulistão, Copa do Brasil e Sul-Americana, foram 60 jogos, 23 vitórias e nenhuma vitória fora de casa desde 8 de abril. Esta edição fecha 2026 e abre 2027: onde os pontos foram perdidos, quem sustentou o time e o que fazer com presidente, executivo e técnico novos.</p>
       </div>
@@ -1130,7 +1130,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
   <span class="eyebrow"><b>4.1</b> · O ano em 60 jogos</span>
   <h2 id="s-ano">A Sul-Americana foi a melhor campanha do ano</h2>
   <div class="read"><p>Somando Paulistão, Copa do Brasil, Sul-Americana e Brasileirão, o São Paulo jogou 60 vezes em 2026: 23 vitórias, 16 empates e 21 derrotas, 71 gols marcados e 66 sofridos, 47% dos pontos. Nenhuma competição terminou com taça. A Sul-Americana teve o melhor aproveitamento e a melhor defesa: cinco gols sofridos em dez jogos.</p></div>
-  <div class="sangra so3d"><div id="est60"></div><p class="v3-info" id="est60-info" aria-live="polite">Toque num setor para ver o jogo.</p><p class="v3-ler">Cada setor é um jogo e cada degrau, um ponto, em todas as competições.</p></div>
+  <div class="sangra so3d"><div id="est60"></div><p class="v3-info" id="est60-info" aria-live="polite">Toque num setor para ver o jogo.</p><p class="v3-ler">Cada setor é um jogo e cada anel vermelho, um ponto, em todas as competições.</p></div>
   <div class="cups">
     <div class="cup"><div class="st">Paulistão</div><div class="ph">Semifinal</div><div class="ln num"><strong>10 jogos</strong> · 5V 1E 4D · 14:15 · 53%</div><p>Eliminado pelo Palmeiras (1 a 2). Passou pelo Bragantino fora nas quartas.</p></div>
     <div class="cup"><div class="st">Copa do Brasil</div><div class="ph">5ª fase</div><div class="ln num"><strong>2 jogos</strong> · 1V 0E 1D · 2:3 · 50%</div><p>Venceu o Juventude em casa e perdeu a volta por 3 a 1. A queda derrubou Roger Machado.</p></div>
@@ -1498,13 +1498,13 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="visual/cena3d.js?v=38-202612212345"></script>
-<script src="data/dados.js?v=38-202612212345"></script>
-<script src="data/ano.js?v=38-202612212345"></script>
+<script src="visual/cena3d.js?v=38-202612212355"></script>
+<script src="data/dados.js?v=38-202612212355"></script>
+<script src="data/ano.js?v=38-202612212355"></script>
 <script>RXMATRIZ();</script>
-<script src="data/notas.js?v=38-202612212345"></script>
-<script src="data/escalacoes.js?v=38-202612212345"></script>
-<script src="data/previsoes.js?v=38-202612212345"></script>
+<script src="data/notas.js?v=38-202612212355"></script>
+<script src="data/escalacoes.js?v=38-202612212355"></script>
+<script src="data/previsoes.js?v=38-202612212355"></script>
 <script>window.RX_CONTADOR=''; /* código da conta GoatCounter, ex.: 'raio-x-spfc' */</script>
 <script>
 /* ===== Jogadores (dados SofaScore, Série A 2026) ===== */
@@ -1992,6 +1992,6 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
 /* Contador de visitas (GoatCounter, sem cookies). Só conta no site público e só se RX_CONTADOR tiver o código da conta. */
 (function(){var c=window.RX_CONTADOR;if(!c||!/github\.io$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://'+c+'.goatcounter.com/count');document.body.appendChild(s);})();
 </script>
-<script src="visual/pagina.js?v=38-202612212345"></script>
+<script src="visual/pagina.js?v=38-202612212355"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
    Cenas 3D do relatório. Um único WebGL desenha todas as cenas (cada uma copia o quadro para o seu <canvas>),
    e só quando algo muda: não gasta bateria com a página parada. Sem WebGL, RX3D.ok fica falso e a página
    usa os gráficos 2D.
-   Cenas: estadio (cada degrau é um ponto), barras, muros (linhas no tempo), campo (chutes), relevo (mapa de calor)
+   Cenas: estadio (inspirado no Morumbi; cada anel aceso é um ponto), barras, muros (linhas no tempo), campo (chutes), relevo (mapa de calor)
    e bolas (contagem de gols). */
 (function () {
   'use strict';
@@ -96,6 +96,8 @@
       var q = new T.Vector3(); v.rotulos.forEach(function (r) { q.copy(r.p.isVector3 ? r.p : r.p()).project(v.cam); r.e.style.transform = 'translate(' + ((q.x + 1) / 2 * w).toFixed(1) + 'px,' + ((1 - q.y) / 2 * h).toFixed(1) + 'px) translate(-50%,-50%)'; });
       /* números que cairiam um sobre o outro sobem até achar espaço */
       if (v.o.numeros) { var ps = []; v.rotulos.forEach(function (r) { q.copy(r.p).project(v.cam); var x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h, n = 0, x0 = x, y0 = y; while (n++ < 90 && ps.some(function (p) { return Math.abs(p[0] - x) < 23 && Math.abs(p[1] - y) < 23; })) { x = x0 + Math.cos(n * 2.4) * n * 1.7; y = y0 - Math.abs(Math.sin(n * 2.4)) * n * 1.5; } ps.push([x, y]); r.e.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%)'; }); }
+      /* placas dos setores: não saem da tela nem ficam uma sobre a outra */
+      if (v.placas) { var ja = []; v.rotulos.map(function (r) { q.copy(r.p).project(v.cam); var lw = r.e.offsetWidth, lh = r.e.offsetHeight; return { e: r.e, w: lw, h: lh, x: Math.max(lw / 2, Math.min(w - lw / 2 - 5, (q.x + 1) / 2 * w)), y: (1 - q.y) / 2 * h }; }).sort(function (m, n) { return m.y - n.y; }).forEach(function (m) { ja.forEach(function (k) { if (Math.abs(k.x - m.x) < (k.w + m.w) / 2 + 4 && Math.abs(k.y - m.y) < (k.h + m.h) / 2 + 6) m.y = k.y + (k.h + m.h) / 2 + 6; }); ja.push(m); m.e.style.transform = 'translate(' + m.x.toFixed(1) + 'px,' + m.y.toFixed(1) + 'px) translate(-50%,-50%)'; }); }
       v.sujo = v.anims.length > 0;
     },
     toca: function (e, clique) {
@@ -121,54 +123,73 @@
   function cantos(x0, x1, y0, y1, z0, z1) { var a = []; [x0, x1].forEach(function (x) { [y0, y1].forEach(function (y) { [z0, z1].forEach(function (z) { a.push(new T.Vector3(x, y, z)); }); }); }); return a; }
   function linhas(p, c, op) { return new T.LineSegments(new T.BufferGeometry().setFromPoints(p), new T.LineBasicMaterial({ color: cor(c), transparent: true, opacity: op === undefined ? 1 : op })); }
 
-  /* ---------- estádio: cada jogo é um setor, cada degrau é um ponto ---------- */
-  function setor(r0, r1, a, y, h) {
-    var s = new T.Shape(), n = 5, i; for (i = 0; i <= n; i++) { var t = -a / 2 + a * i / n; s[i ? 'lineTo' : 'moveTo'](Math.sin(t) * r1, Math.cos(t) * r1); }
-    for (i = n; i >= 0; i--) { t = -a / 2 + a * i / n; s.lineTo(Math.sin(t) * r0, Math.cos(t) * r0); }
-    var g = new T.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.rotateY(Math.PI); g.translate(0, y, 0); return g;
+  /* ---------- estádio inspirado no Morumbi: cada setor é um jogo, cada anel aceso é um ponto ---------- */
+  /* gira um perfil [r, y] em torno do eixo; faces planas, para os lances da arquibancada aparecerem */
+  function gira(perfil, a, passos, fechado, tampas) {
+    var P = [], n = perfil.length, m = fechado ? n : n - 1;
+    function pt(p, t) { return [Math.sin(t) * p[0], p[1], Math.cos(t) * p[0]]; }
+    function tri(x, y, z) { P.push.apply(P, x); P.push.apply(P, y); P.push.apply(P, z); }
+    for (var i = 0; i < passos; i++) { var t0 = -a / 2 + a * i / passos, t1 = -a / 2 + a * (i + 1) / passos; for (var k = 0; k < m; k++) { var p = perfil[k], q = perfil[(k + 1) % n], A = pt(p, t0), B = pt(p, t1), C = pt(q, t1), D = pt(q, t0); tri(A, B, C); tri(A, C, D); } }
+    if (tampas) T.ShapeUtils.triangulateShape(perfil.map(function (p) { return new T.Vector2(p[0], p[1]); }), []).forEach(function (f) { [-a / 2, a / 2].forEach(function (t) { tri(pt(perfil[f[0]], t), pt(perfil[f[1]], t), pt(perfil[f[2]], t)); }); });
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); return g;
   }
+  /* anel de arquibancada: lances em degrau de (r0,y0) até (r1,y1), com fundo inclinado */
+  function anelPerfil(r0, r1, y0, y1, filas, esp) { var p = [], dr = (r1 - r0) / filas, dy = (y1 - y0) / filas; for (var i = 0; i < filas; i++) { p.push([r0 + dr * i, y0 + dy * i - (i ? 0 : dy)], [r0 + dr * i, y0 + dy * i]); p.push([r0 + dr * (i + 1), y0 + dy * i]); } p.push([r1, y1 - dy - esp], [r0, y0 - dy - esp * .6]); return p.filter(function (q, i) { return !i || q[0] !== p[i - 1][0] || q[1] !== p[i - 1][1]; }); }
   RX.estadio = function (host, o) {
-    /* o: jogos:[{pts, grupo, ordem}], modos:{nome:[{nome, idx:[...]}]}, modo, cheio, derrota, empate, vazio, gramado, linha */
-    o = Object.assign({ cheio: '#ffffff', empate: '#ffffff', derrota: '#140506', vazio: '#ffffff', gramado: '#b80016', linha: '#ffffff', yaw: 0, pitch: .62, fov: 26, sombra: .3 }, o);
+    /* o: jogos:[{pts}], modos:{nome:[{nome, idx:[...]}]}, modo; cores: cheio (ponto), vazio (anel sem ponto), derrota, concreto, vidro */
+    o = Object.assign({ cheio: '#e3001b', vazio: '#d9d2cf', derrota: '#241a1c', concreto: '#efeae7', vidro: '#171012', gramado: '#2f8247', pista: '#a8402f', linha: '#ffffff', yaw: 0, pitch: .7, fov: 24, sombra: .32 }, o);
     var v = new Vista(host, o), N = o.jogos.length, S = [], maxG = Math.max.apply(null, Object.keys(o.modos).map(function (k) { return o.modos[k].length; }));
-    v.nItens = N;
-    var folga = .13, passo = (Math.PI * 2 - folga * maxG) / N, a = passo * .93, R0 = 6.4, D = 1.75, H = 1.35, EX = 1.3;
+    v.nItens = N; v.placas = true;
+    var folga = .07, passo = (Math.PI * 2 - folga * maxG) / N, a = passo * .965, EX = 1.26, R0 = 6.3, RE = 11.7, YT = 3.95;
+    var ANEIS = [[6.3, 7.75, .42, 1.0, 4, .2], [7.95, 9.35, 1.5, 2.15, 4, .2], [9.2, 11.6, 2.75, 4.0, 7, .22]];
     function posicoes(modo) { var g = o.modos[modo], f = (Math.PI * 2 - passo * N) / g.length, t = f / 2 + (g.length === 2 ? 0 : Math.PI), out = [], cen = []; g.forEach(function (x) { var t0 = t; x.idx.forEach(function (i) { out[i] = t + passo / 2; t += passo; }); cen.push((t0 + t) / 2); t += f; }); return { a: out, c: cen }; }
+    function lados(m) { m.side = T.DoubleSide; return m; }
+    function disco(r, y, c) { var d = new T.Mesh(new T.CircleGeometry(r, 96), mat(c)); d.rotation.x = -Math.PI / 2; d.position.y = y; d.receiveShadow = true; return d; }
     function monta() {
-      if (!v.mexeu) v.pitch = (host.clientWidth || 900) < 620 ? Math.max(o.pitch, .86) : o.pitch;
-      v.limpa(); S = []; var raiz = v.raiz; raiz.scale.set(EX, 1, 1);
-      var sh = chaoSombra(60, 60, o.sombra); sh.position.y = -.32; raiz.add(sh);
-      var gb = new T.Mesh(new T.CylinderGeometry(R0 - .45, R0 - .45, .1, 64), mat(o.gramado)); gb.receiveShadow = true; raiz.add(gb);
-      var L = [], y = .08, W = 4.1 / EX * 1.28, Z = 2.75; function l(x1, z1, x2, z2) { L.push(new T.Vector3(x1, y, z1), new T.Vector3(x2, y, z2)); }
+      if (!v.mexeu) v.pitch = (host.clientWidth || 900) < 620 ? Math.max(o.pitch, .82) : o.pitch;
+      v.limpa(); S = []; var raiz = v.raiz; raiz.scale.set(EX, 1, 1); var tudo = Math.PI * 2;
+      var sh = chaoSombra(70, 70, o.sombra); sh.position.y = -.02; raiz.add(sh);
+      /* campo: pista de atletismo, grama listrada e linhas */
+      raiz.add(disco(RE - .35, .02, o.vidro), disco(6.25, .05, o.pista), disco(5.3, .08, o.gramado));
+      var W = 3.75, Z = 3.05, claro = mat(o.gramado); claro.color.lerp(new T.Color('#ffffff'), .13);
+      for (var i = 0; i < 12; i += 2) { var fx = new T.Mesh(new T.PlaneGeometry(W * 2 / 12, Z * 2), claro); fx.rotation.x = -Math.PI / 2; fx.position.set(-W + W * 2 / 12 * (i + .5), .1, 0); fx.receiveShadow = true; raiz.add(fx); }
+      var L = [], y = .14; function l(x1, z1, x2, z2) { L.push(new T.Vector3(x1, y, z1), new T.Vector3(x2, y, z2)); }
       function ret(x0, z0, x1, z1) { l(x0, z0, x1, z0); l(x1, z0, x1, z1); l(x1, z1, x0, z1); l(x0, z1, x0, z0); }
-      ret(-W, -Z, W, Z); l(0, -Z, 0, Z); ret(-W, -1.6, -W + 1.2, 1.6); ret(W - 1.2, -1.6, W, 1.6);
-      for (var i = 0; i < 32; i++) { var p = i / 32 * Math.PI * 2, q = (i + 1) / 32 * Math.PI * 2; l(Math.cos(p) * .85 / EX, Math.sin(p) * .85, Math.cos(q) * .85 / EX, Math.sin(q) * .85); }
-      raiz.add(linhas(L, o.linha, .85));
-      var gBase = setor(R0, R0 + D * 3, a, -.3, .3), gT = [0, 1, 2].map(function (k) { return setor(R0 + D * k, R0 + D * 3, a, H * k, H); }), gE = gT.map(function (g) { return new T.EdgesGeometry(g, 40); });
-      var M = { v: mat(o.cheio), e: mat(o.empate), d: mat(o.derrota) }, mv = new T.LineBasicMaterial({ color: cor(o.vazio), transparent: true, opacity: .34 });
-      o.jogos.forEach(function (j, i) {
-        var g = new T.Group(), b = new T.Mesh(gBase, j.pts === 0 ? M.d : M.e); b.receiveShadow = true; b.castShadow = true; b.userData.i = i; g.add(b); g.userData.t = [];
-        for (var k = 0; k < 3; k++) {
-          if (k < j.pts) { var m = new T.Mesh(gT[k], M.v); m.castShadow = m.receiveShadow = true; m.userData.i = i; g.add(m); g.userData.t.push(m); }
-          else { g.add(new T.LineSegments(gE[k], mv)); }
-        }
-        raiz.add(g); S.push(g); v.itens.push(g);
-      });
-      aplica(posicoes(v.modo)); rotula();
-      v.enquadra(anel());
+      ret(-W, -Z, W, Z); l(0, -Z, 0, Z); ret(-W, -1.7, -W + 1.1, 1.7); ret(W - 1.1, -1.7, W, 1.7); ret(-W, -.75, -W + .4, .75); ret(W - .4, -.75, W, .75);
+      for (i = 0; i < 32; i++) { var p = i / 32 * tudo, q = (i + 1) / 32 * tudo; l(Math.cos(p) * .82 / EX, Math.sin(p) * .82, Math.cos(q) * .82 / EX, Math.sin(q) * .82); }
+      raiz.add(linhas(L, o.linha, .9));
+      /* casca: borda de concreto, faixa escura de vidro, laje, vão sombreado e embasamento */
+      var con = lados(mat(o.concreto)), vid = lados(mat(o.vidro));
+      function casca(perfil, m) { var g = new T.Mesh(gira(perfil, tudo, 128, false), m); g.castShadow = g.receiveShadow = true; raiz.add(g); }
+      casca([[RE - .08, 3.6], [RE - .08, YT + .1], [RE + .22, YT + .1], [RE + .08, 3.0], [RE - .3, 2.85]], con);
+      casca([[RE - .25, 3.0], [RE - .25, 2.0]], vid);
+      casca([[RE - .3, 2.05], [RE + .28, 2.02], [RE + .28, 1.72], [RE - .5, 1.68]], con);
+      casca([[RE - .5, 1.75], [RE - .6, .3]], vid);
+      casca([[RE - .7, .42], [RE + .55, .4], [RE + .62, 0]], con);
+      casca([[R0 - .06, .06], [R0 - .06, .36], [R0 + .12, .36]], con);
+      /* pilares da fachada */
+      var np = 88, gp = new T.BoxGeometry(.09, 2.7, .16), pil = new T.InstancedMesh(gp, mat(o.concreto), np), M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler();
+      for (i = 0; i < np; i++) { var t = (i + .5) / np * tudo; E.set(-.1, t, 0, 'YXZ'); pil.setMatrixAt(i, M.compose(new T.Vector3(Math.sin(t) * (RE + .02), 1.6, Math.cos(t) * (RE + .02)), Q.setFromEuler(E), new T.Vector3(1, 1, 1))); } pil.castShadow = true; raiz.add(pil);
+      /* quatro torres de refletores e o placar */
+      [.72, Math.PI - .72, Math.PI + .72, -.72].forEach(function (t) { var g = new T.Group(), c = mat(o.concreto); [-.22, .22].forEach(function (x) { var h = caixa(.1, 7.2, .14, c); h.position.set(x, 3.6, 0); g.add(h); }); var pn = caixa(1.25, .85, .16, mat('#ffffff')); pn.position.set(0, 7.3, -.1); pn.rotation.x = .25; g.add(pn); var K = []; for (var k = 0; k <= 5; k++) { K.push(new T.Vector3(-.62 + k * .248, 6.9, -.22), new T.Vector3(-.62 + k * .248, 7.7, -.02)); } g.position.set(Math.sin(t) * (RE + .55), 0, Math.cos(t) * (RE + .55)); g.rotation.y = t; raiz.add(g); });
+      var pl = caixa(2.2 / EX, .95, .2, vid); pl.position.set(0, YT + .75, -(RE - .1)); raiz.add(pl);
+      /* arquibancada: um setor por jogo */
+      var gT = ANEIS.map(function (x) { return gira(anelPerfil.apply(null, x), a, 6, true, true); }), Mt = { v: lados(mat(o.cheio)), e: lados(mat(o.vazio)), d: lados(mat(o.derrota)) };
+      o.jogos.forEach(function (j, i) { var g = new T.Group(); g.userData.t = []; for (var k = 0; k < 3; k++) { var m = new T.Mesh(gT[k], k < j.pts ? Mt.v : j.pts ? Mt.e : Mt.d); m.castShadow = m.receiveShadow = true; m.userData.i = i; g.add(m); if (k < j.pts) g.userData.t.push(m); } raiz.add(g); S.push(g); v.itens.push(g); });
+      aplica(posicoes(v.modo)); rotula(); v.enquadra(contorno());
     }
-    function anel() { var p = [], r = R0 + D * 3; for (var i = 0; i < 24; i++) { var t = i / 24 * Math.PI * 2; p.push(new T.Vector3(Math.sin(t) * r * EX, 0, Math.cos(t) * r), new T.Vector3(Math.sin(t) * r * EX, H * 3, Math.cos(t) * r)); } return p; }
+    function contorno() { var p = [], r = RE + .6; for (var i = 0; i < 24; i++) { var t = i / 24 * Math.PI * 2; p.push(new T.Vector3(Math.sin(t) * r * EX, 0, Math.cos(t) * r), new T.Vector3(Math.sin(t) * r * EX, YT, Math.cos(t) * r)); } [.72, -.72].forEach(function (t) { p.push(new T.Vector3(Math.sin(t) * r * EX, 7.8, -Math.cos(t) * r)); }); return p; }
     function aplica(P) { P.a.forEach(function (t, i) { S[i].rotation.y = t; }); }
-    function rotula() { v.rot.innerHTML = ''; v.rotulos = []; var g = o.modos[v.modo], P = posicoes(v.modo); g.forEach(function (x, k) { if (!x.nome) return; var t = P.c[k], r = o.raioRot || R0 + D * 1.5; v.etiqueta(x.nome, new T.Vector3(Math.sin(t) * r * EX, H * (o.altRot || 3.1), Math.cos(t) * r), 'v3-setor ' + (x.cls || '')); }); }
+    function rotula() { v.rot.innerHTML = ''; v.rotulos = []; var g = o.modos[v.modo], P = posicoes(v.modo); g.forEach(function (x, k) { if (!x.nome) return; var t = P.c[k], r = 10.4; v.etiqueta(x.nome, new T.Vector3(Math.sin(t) * r * EX, YT + 1.2, Math.cos(t) * r), 'v3-setor ' + (x.cls || '')); }); }
     v.modo = o.modo; v.refaz = monta; monta();
-    /* toque em degrau vazio também vale: acha o setor pelo ângulo no plano da arquibancada */
+    /* toque na fachada ou num vão também vale: acha o setor pelo ângulo */
     v.acha = function (ray) {
-      var h = ray.intersectObjects(v.itens, true).filter(function (x) { return x.object.isMesh; })[0]; if (h) return h.object.userData.i;
-      var p = ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), -H * .8), new T.Vector3()); if (!p) return -1; var x = p.x / EX, r = Math.hypot(x, p.z); if (r < R0 || r > R0 + D * 3.3) return -1;
+      var h = ray.intersectObjects(v.itens, true)[0]; if (h) return h.object.userData.i;
+      var p = ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), -2.2), new T.Vector3()); if (!p) return -1; var x = p.x / EX, r = Math.hypot(x, p.z); if (r < R0 || r > RE + 1) return -1;
       var t = Math.atan2(x, p.z), b = -1, d = 9; S.forEach(function (g, i) { var e = Math.abs(Math.atan2(Math.sin(g.rotation.y - t), Math.cos(g.rotation.y - t))); if (e < d) { d = e; b = i; } }); return b;
     };
-    v.marca = function (k) { S.forEach(function (g, i) { g.position.y = i === k ? 1.1 : 0; }); };
-    v.entrada = function () { v.anima(1500, function (t) { S.forEach(function (g, i) { var q = Math.max(0, Math.min(1, t * 2.2 - i / N * 1.2)); g.userData.t.forEach(function (m) { m.scale.y = Math.max(.001, q); }); }); if (!v.mexeu) v.yaw = o.yaw + (1 - t) * .9; }); };
+    v.marca = function (k) { S.forEach(function (g, i) { g.position.y = i === k ? 1.3 : 0; }); };
+    v.entrada = function () { v.anima(1600, function (t) { S.forEach(function (g, i) { g.userData.t.forEach(function (m, k) { var q = Math.max(0, Math.min(1, t * 2.4 - i / N * 1.1 - k * .15)); m.position.y = (1 - q) * 5; m.visible = q > 0; }); }); if (!v.mexeu) v.yaw = o.yaw + (1 - t) * .8; }); };
     v.troca = function (modo) {
       var de = S.map(function (g) { return g.rotation.y; }), P = posicoes(modo); v.modo = modo; v.rot.innerHTML = ''; v.rotulos = [];
       v.anima(1100, function (t) { S.forEach(function (g, i) { var d = P.a[i] - de[i]; g.rotation.y = de[i] + d * t; g.position.y = Math.sin(t * Math.PI) * (Math.abs(d) > .2 ? 2.4 + (i % 5) * .35 : 0); }); }, function () { rotula(); });

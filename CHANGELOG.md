@@ -2,8 +2,9 @@
 
 ## 21/12/2026 · visual novo, em 3D
 
+- **Estádio inspirado no Morumbi:** arquibancada contínua em três anéis, casca de concreto com faixa escura e pilares, refletores, pista de atletismo e gramado listrado. Cada setor é um jogo e cada anel vermelho, um ponto; empate deixa dois anéis em concreto e derrota apaga o setor. Vale para a capa, os 60 jogos, os cards e a imagem de prévia.
 - **Identidade:** campos cheios de vermelho, preto e branco; letra Anybody, larga em casa e apertada fora. Estilo em `visual/estilo.css`, carregado depois do estilo base.
-- **Cenas 3D** (`visual/cena3d.js` e `visual/pagina.js`, com Three.js 0.160 pela jsDelivr): estádio da capa em que cada setor é um jogo e cada degrau um ponto, com três divisões (casa e fora, turno, adversário); estádio dos 60 jogos do ano; chance de Top 5 e Z4 em paredes; gols, xG, notas e GPS em barras; todas as finalizações num campo só, com câmera e filtros; mapa de calor em relevo; gols de cada jogador com a trajetória. Sem WebGL, os gráficos 2D continuam aparecendo.
+- **Cenas 3D** (`visual/cena3d.js` e `visual/pagina.js`, com Three.js 0.160 pela jsDelivr): estádio da capa em que cada setor é um jogo e cada anel um ponto, com três divisões (casa e fora, turno, adversário); estádio dos 60 jogos do ano; chance de Top 5 e Z4 em paredes; gols, xG, notas e GPS em barras; todas as finalizações num campo só, com câmera e filtros; mapa de calor em relevo; gols de cada jogador com a trajetória. Sem WebGL, os gráficos 2D continuam aparecendo.
 - **Correções:** a matriz de confrontos ainda mostrava as rodadas 35 a 38 como "a jogar" e as posições da 34ª, agora lê `data/dados.js`; o gráfico de impacto em campo estava com números antigos, agora é calculado dos dados (uma casa decimal); gols sofridos com Roger Machado na tabela 1.2 (17, não 16); cobertura do GPS na ficha (29 de 38 rodadas).
 - `index.html` virou documento completo (idioma, codificação e viewport); o `montar.py` também carimba a versão dos arquivos de `visual/`; `og-card.png` com o estádio.
 

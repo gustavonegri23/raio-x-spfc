@@ -9,7 +9,7 @@ body{background:#d4001a;color:#fff;font:600 20px "Instrument Sans",Arial,sans-se
 .n{position:absolute;left:52px;top:150px;font:900 250px/.8 var(--fd);font-stretch:60%}
 .s{position:absolute;left:52px;top:362px;font-size:27px;line-height:1.3;width:330px}
 .f{position:absolute;left:52px;bottom:38px;font-size:19px;color:#ffdcdf;line-height:1.35;width:340px}
-#e{position:absolute;left:390px;top:104px;width:790px;height:510px}
+#e{position:absolute;left:390px;top:96px;width:790px;height:524px}
 .v3 canvas{position:absolute;inset:0;width:100%;height:100%}.v3-rot{position:absolute;inset:0}
 .v3-l{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;background:#fff;color:#120809;padding:8px 13px;box-shadow:4px 4px 0 #120809;font-size:21px;line-height:1.05}
 .v3-l b{display:block;font:900 54px/1 var(--fd);font-stretch:120%}.v3-l.baixo{background:#120809;color:#fff;box-shadow:4px 4px 0 #8f0011}.v3-l.baixo b{font-stretch:60%}
@@ -19,6 +19,6 @@ body{background:#d4001a;color:#fff;font:600 20px "Instrument Sans",Arial,sans-se
 <script>
 var P=function(g){return g[4]>g[5]?3:g[4]===g[5]?1:0;},G=SOFA.G,c=[],f=[];G.forEach(function(g,i){(g[2]?c:f).push(i);});
 var ap=function(a){return Math.round(a.reduce(function(s,i){return s+P(G[i]);},0)/(a.length*3)*100);},t=TABELA.filter(function(r){return r[1]==='São Paulo';})[0];
-document.getElementById('n').textContent=t[0]+'º';document.getElementById('s').textContent=t[8]+' pontos em '+t[2]+' jogos. Cada degrau cheio é um ponto.';
-document.fonts.ready.then(function(){RX3D.estadio(document.getElementById('e'),{jogos:G.map(function(g){return {pts:P(g)};}),modos:{a:[{nome:'Fora<b>'+ap(f)+'%</b>',cls:'baixo',idx:f},{nome:'Em casa<b>'+ap(c)+'%</b>',idx:c}]},modo:'a',gramado:'#9d0013',empate:'#ff9aa5',pitch:.66});RX3D.pintaTudo();document.body.dataset.pronto='1';});
+document.getElementById('n').textContent=t[0]+'º';document.getElementById('s').textContent=t[8]+' pontos em '+t[2]+' jogos. Cada anel vermelho é um ponto.';
+document.fonts.ready.then(function(){RX3D.estadio(document.getElementById('e'),{jogos:G.map(function(g){return {pts:P(g)};}),modos:{a:[{nome:'Fora<b>'+ap(f)+'%</b>',cls:'baixo',idx:f},{nome:'Em casa<b>'+ap(c)+'%</b>',idx:c}]},modo:'a',pitch:.74});RX3D.pintaTudo();document.body.dataset.pronto='1';});
 </script></body></html>

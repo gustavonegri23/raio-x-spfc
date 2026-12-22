@@ -24,8 +24,8 @@
       turno: par(grupo('1º turno', function (g) { return g.rd <= 19; }), grupo('2º turno', function (g) { return g.rd > 19; })),
       tabela: par(grupo('Times acima', function (g) { return P(g) < meu; }, P), grupo('Times abaixo', function (g) { return P(g) > meu; }, P)) };
     if (!modos.turno[0].idx.length) { delete modos.turno; var bt = document.querySelector('[data-modo=turno]'); if (bt) bt.remove(); }
-    var est = RX.estadio($('est'), { jogos: G.map(function (g) { return { pts: pts(g) }; }), modos: modos, modo: 'mando', gramado: '#9d0013', empate: '#ff9aa5', pitch: .6,
-      rotulo: 'Estádio em 3D em que cada setor é um jogo e cada degrau cheio é um ponto. Em casa, ' + aprov(modos.mando[1].gs) + '% dos degraus cheios; fora, ' + aprov(modos.mando[0].gs) + '%.',
+    var est = RX.estadio($('est'), { jogos: G.map(function (g) { return { pts: pts(g) }; }), modos: modos, modo: 'mando', pitch: .7,
+      rotulo: 'Estádio em 3D em que cada setor é um jogo e cada anel vermelho é um ponto. Em casa, ' + aprov(modos.mando[1].gs) + '% dos anéis acesos; fora, ' + aprov(modos.mando[0].gs) + '%.',
       info: function (k) { ei.textContent = k < 0 ? 'Toque num setor para ver o jogo. Arraste para girar.' : G[k].rd + 'ª rodada: ' + placar(G[k]) + ', ' + ganhou(G[k]) + '.'; } });
     var bs = [].slice.call(document.querySelectorAll('[data-modo]')); bs.forEach(function (b) { b.addEventListener('click', function () { if (est.modo === b.dataset.modo) return; aperta(b, bs); est.troca(b.dataset.modo); }); });
   }
@@ -34,7 +34,7 @@
   if ($('est60') && window.ANO) {
     var A = ANO.map(function (g) { return { c: g[0], home: g[1] === 1, opp: g[2], gf: g[3], ga: g[4] }; }), NM = { P: 'Paulistão', C: 'Copa do Brasil', S: 'Sul-Americana', B: 'Brasileirão' }, ai = $('est60-info');
     var gr = ['B', 'P', 'C', 'S'].map(function (c) { var ix = A.map(function (_, i) { return i; }).filter(function (i) { return A[i].c === c; }); return { nome: NM[c] + '<b>' + aprov(ix.map(function (i) { return A[i]; })) + '%</b>', cls: 'mini' + (c === 'B' ? ' baixo' : ''), idx: ix }; });
-    RX.estadio($('est60'), { jogos: A.map(function (g) { return { pts: pts(g) }; }), modos: { a: gr }, modo: 'a', gramado: '#9d0013', empate: '#ff9aa5', yaw: -.1, pitch: .7,
+    RX.estadio($('est60'), { jogos: A.map(function (g) { return { pts: pts(g) }; }), modos: { a: gr }, modo: 'a', yaw: -.1, pitch: .7,
       rotulo: 'Estádio em 3D com os ' + A.length + ' jogos do ano, separados por competição',
       info: function (k) { ai.textContent = k < 0 ? 'Toque num setor para ver o jogo.' : NM[A[k].c] + ': ' + placar(A[k]) + ', ' + ganhou(A[k]) + '.'; } });
   }
