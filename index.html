@@ -561,7 +561,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
 .nw .src{font-size:12px;color:var(--muted);margin-top:8px}
 .nw .src a{color:inherit}
 </style>
-<link rel="stylesheet" href="visual/estilo.css?v=38-202612301500">
+<link rel="stylesheet" href="visual/estilo.css?v=38-202612301700">
 </head>
 <body>
 
@@ -661,12 +661,12 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
   <section aria-labelledby="s-traj">
   <span class="eyebrow"><b>1.1</b> · Trajetória</span>
   <h2 id="s-traj">Como a temporada escorregou</h2>
-  <div class="read"><p>A parede de trás é a chance de terminar no Top 5 (vaga direta na Libertadores); a da frente, em vermelho, é o risco de rebaixamento. Cada ponto refaz 20.000 simulações do campeonato com o que se sabia naquela rodada. As faixas no chão marcam o técnico no comando.</p></div>
+  <div class="read"><p>A parede de trás, em branco, é a chance de terminar no Top 5 (vaga direta na Libertadores); a da frente, em vermelho, é o risco de rebaixamento. Cada ponto refaz 20.000 simulações do campeonato com o que se sabia naquela rodada. As faixas no chão marcam o técnico no comando.</p></div>
 
   <figure class="fig" id="fig-prob" style="margin-inline:0">
     <div class="fig-head">
       <span class="fig-title">Chance de Top 5 e de rebaixamento, rodada a rodada (%)</span>
-      <span class="legend"><span><i style="background:var(--s-lib)"></i>Top 5 (Libertadores)</span><span><i style="background:var(--s-z4)"></i>Z4 (rebaixamento)</span></span>
+      <span class="legend"><span class="so2d"><i style="background:var(--s-lib)"></i>Top 5 (Libertadores)</span><span class="so2d"><i style="background:var(--s-z4)"></i>Z4 (rebaixamento)</span><span class="so3d"><i class="sq" style="background:#fff;box-shadow:inset 0 0 0 1px #120809"></i>Top 5 (Libertadores)</span><span class="so3d"><i class="sq" style="background:#ff2b45"></i>Z4 (rebaixamento)</span></span>
     </div>
     <div class="so3d"><div class="g3 alto" id="traj3d"></div><p class="g3-i" id="traj-info" aria-live="polite">Toque numa rodada para ver as duas chances.</p></div>
     <div class="scroll so2d"><svg id="chart-prob" role="img" aria-label="Gráfico de linhas: chance de Top 5 caiu de 80,8% na 6ª rodada para menos de 0,1% na 34ª; risco de rebaixamento teve pico de 15,1% na 24ª rodada"></svg></div>
@@ -821,7 +821,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
   </div>
 
   <figure class="fig" style="margin-inline:0">
-    <div class="fig-head"><span class="fig-title">Gols por faixa de minuto</span><span class="legend"><span><i class="sq" style="background:var(--win)"></i>Marcados</span><span><i class="sq" style="background:var(--loss)"></i>Sofridos</span></span></div>
+    <div class="fig-head"><span class="fig-title">Gols por faixa de minuto</span><span class="legend"><span class="so2d"><i class="sq" style="background:var(--win)"></i>Marcados</span><span class="so2d"><i class="sq" style="background:var(--loss)"></i>Sofridos</span><span class="so3d"><i class="sq" style="background:#ff2b45"></i>Marcados</span><span class="so3d"><i class="sq" style="background:#fff;box-shadow:inset 0 0 0 1px #120809"></i>Sofridos</span></span></div>
     <div class="so3d"><div class="g3" id="min3d"></div><p class="g3-i" id="min-info" aria-live="polite"></p></div>
     <div class="scroll so2d"><svg id="minchart" role="img" aria-label="Gols marcados e sofridos por faixa de 15 minutos"></svg></div>
     <p class="caption">Acréscimos de cada tempo contam na última faixa do tempo. Marcados: 5, 6, 10, 5, 11, 7. Sofridos: 4, 5, 9, 13, 3, 9.</p>
@@ -909,7 +909,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
   <h2 id="s-janelas">Quando o jogo vira e o que as trocas mudam</h2>
   <div class="read"><p id="jan-txt"></p></div>
   <figure class="fig" style="margin-inline:0">
-    <div class="fig-head"><span class="fig-title">xG criado e cedido por janela de 15 minutos</span><div class="legend"><span><i class="sq" style="background:var(--win)"></i>xG a favor</span><span><i class="sq" style="background:var(--loss)"></i>xG contra</span><span class="so2d">Número acima da barra: gols</span><span class="so3d">Número acima da barra: xG. Toque para ver os gols</span></div></div>
+    <div class="fig-head"><span class="fig-title">xG criado e cedido por janela de 15 minutos</span><div class="legend"><span class="so2d"><i class="sq" style="background:var(--win)"></i>xG a favor</span><span class="so2d"><i class="sq" style="background:var(--loss)"></i>xG contra</span><span class="so3d"><i class="sq" style="background:#ff2b45"></i>xG a favor</span><span class="so3d"><i class="sq" style="background:#fff;box-shadow:inset 0 0 0 1px #120809"></i>xG contra</span><span class="so2d">Número acima da barra: gols</span><span class="so3d">Número acima da barra: xG. Toque para ver os gols</span></div></div>
     <div class="so3d"><div class="g3" id="jan3d"></div><p class="g3-i" id="jan-info" aria-live="polite"></p></div>
     <div class="scroll so2d"><svg id="janchart" role="img" aria-label="xG a favor e contra por janela de 15 minutos"></svg></div>
     <p class="caption">xG somado de todas as finalizações do Brasileirão (SofaScore). Acréscimos contam na última janela de cada tempo.</p>
@@ -967,7 +967,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
     <div><span>Pontos por jogo</span><b>1,11 × 1,55</b><em>correndo mais × correndo menos</em></div>
   </div>
   <figure class="fig" id="fig-gps" style="margin-inline:0">
-    <div class="fig-head"><span class="fig-title">Distância total por jogo (km)</span><span class="legend"><span><i class="sq" style="background:var(--brand)"></i>São Paulo</span><span><i style="background:var(--faint)"></i>Adversário</span></span></div>
+    <div class="fig-head"><span class="fig-title">Distância total por jogo (km)</span><span class="legend"><span class="so2d"><i class="sq" style="background:var(--brand)"></i>São Paulo</span><span class="so2d"><i style="background:var(--faint)"></i>Adversário</span><span class="so3d"><i class="sq" style="background:#ff2b45"></i>São Paulo</span><span class="so3d"><i class="sq" style="background:#fff;box-shadow:inset 0 0 0 1px #120809"></i>Adversário</span></span></div>
     <div class="g3 so3d" id="gps3d"></div>
     <div class="scroll so2d"><svg id="gpsteam" role="img" aria-label="Distância percorrida por jogo, São Paulo contra adversário"></svg></div>
     <p class="caption" id="gpsinfo">Toque num jogo para ver o placar e as distâncias. Rodadas sem rastreamento aparecem vazias.</p>
@@ -1498,13 +1498,13 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="visual/cena3d.js?v=38-202612301500"></script>
-<script src="data/dados.js?v=38-202612301500"></script>
-<script src="data/ano.js?v=38-202612301500"></script>
+<script src="visual/cena3d.js?v=38-202612301700"></script>
+<script src="data/dados.js?v=38-202612301700"></script>
+<script src="data/ano.js?v=38-202612301700"></script>
 <script>RXMATRIZ();</script>
-<script src="data/notas.js?v=38-202612301500"></script>
-<script src="data/escalacoes.js?v=38-202612301500"></script>
-<script src="data/previsoes.js?v=38-202612301500"></script>
+<script src="data/notas.js?v=38-202612301700"></script>
+<script src="data/escalacoes.js?v=38-202612301700"></script>
+<script src="data/previsoes.js?v=38-202612301700"></script>
 <script>window.RX_CONTADOR=''; /* código da conta GoatCounter, ex.: 'raio-x-spfc' */</script>
 <script>
 /* ===== Jogadores (dados SofaScore, Série A 2026) ===== */
@@ -1644,7 +1644,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
     groups.forEach(function(gp){if(!gp.length)return;var mx=Math.max.apply(null,gp.map(function(o){return o.v;}));html+='<div class="splitg">';gp.forEach(function(o){var w=Math.max(4,(o.v-5.5)/(8.5-5.5)*100);var top=gp.length>1&&o.v===mx;html+='<div class="split'+(top?' top':'')+'"><span class="sl">'+o.l+' <em>'+o.n+' j</em></span><span class="sb"><i style="width:'+w+'%"></i></span><b>'+br(o.v,2)+'</b></div>';});html+='</div>';});
     html+='</div></div>';
     // ratings by round
-    html+='<div class="pcard wide"><h3>Nota jogo a jogo</h3><div class="g3 so3d" id="nota3d"></div><div class="scroll so2d"><svg id="rchart" role="img" aria-label="Notas por rodada"></svg></div><p class="small muted" id="rinfo">Toque numa barra para ver o jogo.</p></div>';
+    html+='<div class="pcard wide"><h3>Nota jogo a jogo</h3><div class="g3 so3d" id="nota3d"></div><div class="scroll so2d"><svg id="rchart" role="img" aria-label="Notas por rodada"></svg></div><div class="legend so3d" style="margin-top:8px"><span><i class="sq" style="background:#ffc9b8;box-shadow:inset 0 0 0 1px #120809"></i>7,5 ou mais</span><span><i class="sq" style="background:#ff2b45"></i>7,0 a 7,4</span><span><i class="sq" style="background:#a3162b"></i>6,5 a 6,9</span><span><i class="sq" style="background:#651626"></i>menos de 6,5</span><span>Bola branca: gol</span></div><p class="small muted" id="rinfo">Toque numa barra para ver o jogo.</p></div>';
     // best game
     if(best){var g=best.g;html+='<div class="pcard best"><h3>Melhor jogo</h3><div class="bg-row"><div class="bg-rate">'+br(best.e.r,1)+'</div><div><div class="bg-title">'+(g.home?'São Paulo '+g.gf+' x '+g.ga+' '+esc(g.opp):esc(g.opp)+' '+g.ga+' x '+g.gf+' São Paulo')+'</div><div class="small muted">'+g.rd+'ª rodada · '+new Date(g.ts*1000).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})+' · '+best.e.min+' min · '+g.form+'</div>'+(best.goals.length?'<div class="small">'+best.goals.length+(best.goals.length>1?' gols':' gol')+' no jogo</div>':'')+(best.ast.length?'<div class="small">'+best.ast.length+(best.ast.length>1?' assistências':' assistência')+'</div>':'')+'</div></div>';
       var worst=played.filter(function(r){return r.e.min>=45;}).sort(function(a,b){return a.e.r-b.e.r;})[0];
@@ -1666,7 +1666,7 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
     html+='<div class="pcard wide"><h3>Físico · GPS</h3>';
     if(gpsRows.length&&gmin>0&&p.pos!=='G'){
       html+='<div class="gps-tiles"><div><span>Distância total</span><b>'+br(gkm,1)+' km</b><em>em '+gpsRows.length+' jogos rastreados</em></div><div><span>Média por 90 min</span><b>'+br(gkm/gmin*90,2)+' km</b><em>'+(grk>=0?grk+1+'º de '+GPOOL.length+' no elenco':'menos de 450 min rastreados')+'</em></div><div><span>Média por jogo</span><b>'+br(gkm/gpsRows.length,2)+' km</b><em>'+Math.round(gmin/gpsRows.length)+' min por jogo</em></div><div><span>Sprints · vel. máx.</span><b>'+gspr+'</b><em>'+br(gspr/gmin*90,1)+' por 90 · '+br(gtop,1)+' km/h</em></div></div>';
-      html+='<div class="g3 so3d" id="km3d"></div><div class="scroll so2d"><svg id="gchart" role="img" aria-label="Distância por jogo"></svg></div><p class="small muted" id="ginfo">Barra colorida: jogo de 85 minutos ou mais. Cinza: jogo parcial. Toque numa barra para ver detalhes.</p>';
+      html+='<div class="g3 so3d" id="km3d"></div><div class="scroll so2d"><svg id="gchart" role="img" aria-label="Distância por jogo"></svg></div><p class="small muted" id="ginfo">Barra vermelha: jogo de 85 minutos ou mais. Cinza: jogo parcial. Toque numa barra para ver detalhes.</p>';
       html+='<p class="small muted">'+(gpsBest?'Maior distância: '+br(gpsBest.km,2)+' km contra '+esc(gpsBest.opp)+' ('+gpsBest.rd+'ª rodada). ':'')+'Alta intensidade (corrida rápida + sprint): '+br(ghi,1)+' km no ano. O rastreamento cobre '+GPS.games.filter(function(t){return t.split('#')[1];}).length+' das '+NR+' rodadas.</p>';
     } else html+='<p class="small muted">'+(p.pos==='G'?'O SofaScore não rastreia a distância dos goleiros na maior parte dos jogos.':'Sem jogos com rastreamento de distância para este jogador.')+'</p>';
     html+='</div>';
@@ -1992,6 +1992,6 @@ section[aria-labelledby]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6
 /* Contador de visitas (GoatCounter, sem cookies). Só conta no site público e só se RX_CONTADOR tiver o código da conta. */
 (function(){var c=window.RX_CONTADOR;if(!c||!/github\.io$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://'+c+'.goatcounter.com/count');document.body.appendChild(s);})();
 </script>
-<script src="visual/pagina.js?v=38-202612301500"></script>
+<script src="visual/pagina.js?v=38-202612301700"></script>
 </body>
 </html>

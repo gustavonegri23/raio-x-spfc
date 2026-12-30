@@ -22,6 +22,8 @@
   function cor(c) { return new T.Color(/^--/.test(c) ? css(c) : c); }
   function mat(c, o) { return new T.MeshLambertMaterial(Object.assign({ color: cor(c) }, o || {})); }
   function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  /* padrão de todas as cenas: grama escura listrada, São Paulo em vermelho, adversário em branco, vista sem nada tapado */
+  var COR = RX.COR = { grama: '#21161a', faixa: '#291c20', nos: '#ff2b45', eles: '#ffffff', apagado: '#8d7b7f', grade: '#ffffff' };
   var bufW = 0, bufH = 0;
 
   /* ---------- vista: câmera, luz, giro, toque, rótulos ---------- */
@@ -137,7 +139,7 @@
   function anelPerfil(r0, r1, y0, y1, filas, esp) { var p = [], dr = (r1 - r0) / filas, dy = (y1 - y0) / filas; for (var i = 0; i < filas; i++) { p.push([r0 + dr * i, y0 + dy * i - (i ? 0 : dy)], [r0 + dr * i, y0 + dy * i]); p.push([r0 + dr * (i + 1), y0 + dy * i]); } p.push([r1, y1 - dy - esp], [r0, y0 - dy - esp * .6]); return p.filter(function (q, i) { return !i || q[0] !== p[i - 1][0] || q[1] !== p[i - 1][1]; }); }
   RX.estadio = function (host, o) {
     /* o: jogos:[{pts}], modos:{nome:[{nome, idx:[...]}]}, modo; cores: cheio (ponto), vazio (anel sem ponto), derrota, concreto, vidro */
-    o = Object.assign({ cheio: '#e3001b', vazio: '#d9d2cf', derrota: '#241a1c', concreto: '#efeae7', vidro: '#171012', gramado: '#2f8247', pista: '#a8402f', linha: '#ffffff', yaw: 0, pitch: .7, fov: 24, sombra: .32 }, o);
+    o = Object.assign({ cheio: '#e3001b', vazio: '#d9d2cf', derrota: '#241a1c', concreto: '#efeae7', vidro: '#171012', gramado: COR.grama, pista: '#8f1024', linha: '#ffffff', yaw: 0, pitch: .7, fov: 24, sombra: .32 }, o);
     var v = new Vista(host, o), N = o.jogos.length, S = [], maxG = Math.max.apply(null, Object.keys(o.modos).map(function (k) { return o.modos[k].length; }));
     v.nItens = N; v.placas = true;
     var folga = .07, passo = (Math.PI * 2 - folga * maxG) / N, a = passo * .965, EX = 1.26, R0 = 6.3, RE = 11.7, YT = 3.95;
@@ -151,7 +153,7 @@
       var sh = chaoSombra(70, 70, o.sombra); sh.position.y = -.02; raiz.add(sh);
       /* campo: pista de atletismo, grama listrada e linhas */
       raiz.add(disco(RE - .35, .02, o.vidro), disco(6.25, .05, o.pista), disco(5.3, .08, o.gramado));
-      var W = 3.75, Z = 3.05, claro = mat(o.gramado); claro.color.lerp(new T.Color('#ffffff'), .13);
+      var W = 3.75, Z = 3.05, claro = mat(o.gramado); claro.color.lerp(new T.Color('#ffffff'), .07);
       for (var i = 0; i < 12; i += 2) { var fx = new T.Mesh(new T.PlaneGeometry(W * 2 / 12, Z * 2), claro); fx.rotation.x = -Math.PI / 2; fx.position.set(-W + W * 2 / 12 * (i + .5), .1, 0); fx.receiveShadow = true; raiz.add(fx); }
       var L = [], y = .14; function l(x1, z1, x2, z2) { L.push(new T.Vector3(x1, y, z1), new T.Vector3(x2, y, z2)); }
       function ret(x0, z0, x1, z1) { l(x0, z0, x1, z0); l(x1, z0, x1, z1); l(x1, z1, x0, z1); l(x0, z1, x0, z0); }
@@ -197,17 +199,19 @@
     return v;
   };
 
+  function piso(v, x0, x1, z0, z1, n) { var w = (x1 - x0) / n; for (var i = 0; i < n; i++) { var m = caixa(w, .1, z1 - z0, mat(i % 2 ? COR.faixa : COR.grama), false); m.position.set(x0 + w * (i + .5), -.06, (z0 + z1) / 2); v.raiz.add(m); } }
+
   /* ---------- barras ---------- */
   RX.barras = function (host, o) {
     /* o: cats, series:[{cor, vals, cores?}], min, max, marcas, fmt, rotulo a cada n, valores(bool) , alturaRel, linha:{v,cor,txt} */
-    o = Object.assign({ min: 0, fmt: String, cada: 1, valores: true, yaw: -.42, pitch: .3, fov: 14, maxYaw: .55, grade: '--line', eixo: '--muted', marcas: [], larg: .74, sombra: .16, rel: .62 }, o);
+    o = Object.assign({ min: 0, fmt: String, cada: 1, valores: true, yaw: 0, pitch: .24, fov: 14, maxYaw: .55, marcas: [], larg: .74, rel: .74 }, o);
     var v = new Vista(host, o), n = o.cats.length; v.nItens = n; var B = [];
     function monta() {
       v.limpa(); B = []; var w = host.clientWidth || 320, h = host.clientHeight || 260, X = n * 1.0, Y = X * h / w * o.rel, k = o.series.length, bw = o.larg / k, dz = Math.min(o.larg * .8, .8);
       var mx = o.max || Math.max.apply(null, [].concat.apply([], o.series.map(function (s) { return s.vals; }))) || 1; function y(q) { return Math.max(0, (q - o.min) / (mx - o.min)) * Y; }
-      var f = chaoSombra(X + 6, 6, o.sombra); f.position.set(X / 2, 0, 0); v.raiz.add(f);
-      var g = []; o.marcas.concat([o.min]).forEach(function (q) { g.push(new T.Vector3(0, y(q), -dz), new T.Vector3(X, y(q), -dz)); if (q !== o.min) v.etiqueta(o.fmt(q), new T.Vector3(-X * .012, y(q), -dz), 'v3-eixo'); });
-      g.push(new T.Vector3(0, 0, dz * .9), new T.Vector3(X, 0, dz * .9)); v.raiz.add(linhas(g, o.grade));
+      piso(v, 0, X, -dz * 1.3, dz * 1.3, Math.min(n, 12));
+      var g = []; o.marcas.concat([o.min]).forEach(function (q) { g.push(new T.Vector3(0, y(q), -dz), new T.Vector3(X, y(q), -dz)); if (q !== o.min) v.etiqueta(o.fmt(q), new T.Vector3(-X * (w < 520 ? .055 : .02), y(q), -dz), 'v3-eixo'); });
+      g.push(new T.Vector3(0, 0, dz * .9), new T.Vector3(X, 0, dz * .9)); v.raiz.add(linhas(g, COR.grade, .2));
       if (o.linha) { v.raiz.add(linhas([new T.Vector3(0, y(o.linha.v), dz * .6), new T.Vector3(X, y(o.linha.v), dz * .6)], o.linha.cor)); }
       for (var i = 0; i < n; i++) {
         var gp = new T.Group();
@@ -220,10 +224,10 @@
         v.raiz.add(gp);
         if (i % (w < 520 ? (o.cadaM || o.cada) : o.cada) === 0) v.etiqueta(o.cats[i], new T.Vector3(i + .5, -Y * (o.baixo || .07), dz * .9), 'v3-cat');
       }
-      v.enquadra(cantos(-X * (o.marcas.length ? .035 : 0), X, -Y * (o.baixo || .07) * 1.6, Y * 1.16, -dz, dz));
+      v.enquadra(cantos(-X * (o.marcas.length ? w < 520 ? .1 : .035 : 0), X, -Y * (o.baixo || .07) * 1.6, Y * 1.16, -dz, dz));
     }
     v.refaz = monta; monta();
-    v.marca = function (k) { B.forEach(function (m) { m.material.emissive = cor(m.userData.i === k ? '#5a1010' : '#000'); m.scale.z = m.userData.i === k ? 1.5 : 1; }); };
+    v.marca = function (k) { B.forEach(function (m) { m.material.emissive = cor(m.userData.i === k ? '#5a4a10' : '#000'); m.scale.z = m.userData.i === k ? 1.5 : 1; }); };
     v.entrada = function () { v.anima(900, function (t) { B.forEach(function (m) { var q = Math.max(.001, Math.min(1, t * 1.5 - m.userData.i / n * .5)); m.scale.y = m.userData.h * q; m.position.y = m.userData.h * q / 2; }); }); };
     v.acha = function (ray, x, y) { var h = ray.intersectObjects(v.itens)[0]; if (h) return h.object.userData.i; var b = -1, d = 1e9, q = new T.Vector3(); for (var i = 0; i < n; i++) { q.set(i + .5, 0, 0).project(v.cam); var e = Math.abs((q.x + 1) / 2 * v.w - x); if (e < d) { d = e; b = i; } } return d < v.w / n ? b : -1; };
     return v;
@@ -231,20 +235,20 @@
 
   /* ---------- muros: séries no tempo como paredes ---------- */
   RX.muros = function (host, o) {
-    o = Object.assign({ yaw: -.34, pitch: .36, fov: 14, maxYaw: .5, rel: .55, max: 100, marcas: [0, 50, 100], fmt: String, faixas: [], notas: [] }, o);
+    o = Object.assign({ yaw: 0, pitch: .34, fov: 14, maxYaw: .5, rel: .74, max: 100, marcas: [0, 50, 100], fmt: String, faixas: [], notas: [] }, o);
     var v = new Vista(host, o), n = o.x.length; v.nItens = n; var mk;
     function monta() {
       v.limpa(); var w = host.clientWidth || 320, h = host.clientHeight || 300, X = 30, Y = X * h / w * o.rel, e = 1.1, sep = 2.6, x = function (i) { return i / (n - 1) * X; }, y = function (q) { return q / o.max * Y; };
       var zf = (o.series.length - 1) * sep + e, zb = -.6;
       o.faixas.forEach(function (f) { var a = x(f.de), b = x(f.ate), m = caixa(b - a - .08, .22, zf - zb + 1.2, mat(f.cor), false); m.position.set((a + b) / 2, -.13, (zf + zb) / 2); v.raiz.add(m); v.etiqueta(f.nome, new T.Vector3((a + b) / 2, -.2, zf + 1.5), 'v3-cat'); });
-      var g = []; o.marcas.forEach(function (q) { g.push(new T.Vector3(0, y(q), zb), new T.Vector3(X, y(q), zb)); v.etiqueta(o.fmt(q), new T.Vector3(-.7, y(q), zb), 'v3-eixo'); }); v.raiz.add(linhas(g, '--line'));
+      var g = []; o.marcas.forEach(function (q) { g.push(new T.Vector3(0, y(q), zb), new T.Vector3(X, y(q), zb)); v.etiqueta(o.fmt(q), new T.Vector3(w < 520 ? -2.1 : -.9, y(q), zb), 'v3-eixo'); }); v.raiz.add(linhas(g, COR.grade, .2));
       o.series.forEach(function (s, j) {
         var z = j * sep, sh = new T.Shape(); sh.moveTo(0, 0); s.vals.forEach(function (q, i) { sh.lineTo(x(i), Math.max(.03, y(q))); }); sh.lineTo(X, 0); sh.lineTo(0, 0);
         var m = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: e, bevelEnabled: false }), mat(s.cor, { side: T.DoubleSide })); m.position.z = z; m.castShadow = m.receiveShadow = true; v.raiz.add(m); v.itens.push(m);
       });
       o.notas.forEach(function (t) { v.etiqueta(t.txt, new T.Vector3(x(t.i), y(o.series[t.s].vals[t.i]) + Y * .09, t.s * sep + e), 'v3-val ' + (t.cls || '')); });
-      mk = caixa(.09, Y * 1.02, zf - zb + .5, new T.MeshBasicMaterial({ color: cor('--ink'), transparent: true, opacity: .35 }), false); mk.position.set(0, Y / 2, (zf + zb) / 2); mk.visible = false; v.raiz.add(mk);
-      v.enquadra(cantos(-1.4, X + .4, -Y * .05, Y * (o.topo || 1), zb, zf + 1.6));
+      mk = caixa(.09, Y * 1.02, zf - zb + .5, new T.MeshBasicMaterial({ color: cor('#ffd23f'), transparent: true, opacity: .6 }), false); mk.position.set(0, Y / 2, (zf + zb) / 2); mk.visible = false; v.raiz.add(mk);
+      v.enquadra(cantos(w < 520 ? -3.6 : -1.6, X + .4, -Y * .05, Y * (o.topo || 1), zb, zf + 1.6));
     }
     v.refaz = monta; monta();
     v.marca = function (k) { mk.visible = k >= 0; if (k >= 0) mk.position.x = k / (n - 1) * 30; };
@@ -265,11 +269,12 @@
       var m = mat('#ffffff'), p1 = caixa(.35, 2.44, .35, m), p2 = p1.clone(), tr = caixa(.35, .35, 7.7, m); p1.position.set(52.5 * k, 1.22, -3.66); p2.position.set(52.5 * k, 1.22, 3.66); tr.position.set(52.5 * k, 2.55, 0); g.add(p1, p2, tr);
       var N = []; for (var i = 0; i <= 8; i++) { var z = -3.66 + 7.32 * i / 8; N.push(new T.Vector3(52.5 * k, 2.44, z), new T.Vector3(55 * k, 0, z)); } for (i = 1; i < 5; i++) { N.push(new T.Vector3((52.5 + 2.5 * i / 5) * k, 2.44 * (1 - i / 5), -3.66), new T.Vector3((52.5 + 2.5 * i / 5) * k, 2.44 * (1 - i / 5), 3.66)); } g.add(linhas(N, '#ffffff', .5));
     });
-    g.add(linhas(L, l, .75)); return g;
+    var ri = linhas(L, l, .75); g.add(ri); g.userData = { L: L, risco: ri }; return g;
   }
+  function listras(v, c, de) { for (var n = de; n < 5; n++) { var f = new T.Mesh(new T.PlaneGeometry(10.5, 68), mat(c)); f.rotation.x = -Math.PI / 2; f.position.set(-42 + n * 21, -.03, 0); f.receiveShadow = true; v.raiz.add(f); } }
   RX.campo = function (host, o) {
     /* o.chutes: [{x (0 = linha do gol, em % do campo), y (0 a 100), xg, gol, nos}]; meio: só o ataque do São Paulo */
-    o = Object.assign({ chutes: [], grama: '#21161a', faixa: '#291c20', linha: '#ffffff', nos: '#ff2b45', eles: '#ffffff', fov: 26, luz: 1 }, o);
+    o = Object.assign({ chutes: [], grama: COR.grama, faixa: COR.faixa, linha: '#ffffff', nos: COR.nos, eles: COR.eles, fov: 26, luz: 1 }, o);
     var est = function () { return (host.clientWidth || 320) < 620; };
     var v = new Vista(host, Object.assign(o, { yaw: 0, pitch: .75 })), foco = o.meio ? 'nos' : 'tudo', L = [], marcado;
     function pos(s) { var k = s.nos ? 1 : -1; return new T.Vector3(k * (52.5 - Math.min(s.x, 52) * 1.05), 0, k * (Math.max(1, Math.min(99, s.y)) / 100 - .5) * 68); }
@@ -286,7 +291,7 @@
     function altGol(s) { return 1.3 + s.xg * 2.6; }
     function curva(s, i) { var k = s.nos ? 1 : -1, p = pos(s), f; p.y = s.gol ? altGol(s) : .3; f = new T.Vector3(53.4 * k, 1.2, Math.max(-3, Math.min(3, p.z * .22 + ((i * 7) % 5 - 2) * .5))); var c = p.clone().lerp(f, .5); c.y = p.y + 1.5 + p.distanceTo(f) * .14; return new T.TubeGeometry(new T.QuadraticBezierCurve3(p, c, f), 24, o.meio ? .09 : .15, 6); }
     function plano() {
-      for (var n = 0; n < 5; n++) { if (o.meio && n < 3) continue; var fx = new T.Mesh(new T.PlaneGeometry(10.5, 68), new T.MeshLambertMaterial({ color: cor(o.faixa) })); fx.rotation.x = -Math.PI / 2; fx.position.set(-47.25 + n * 21 + 5.25, -.03, 0); fx.receiveShadow = true; v.raiz.add(fx); }
+      listras(v, o.faixa, o.meio ? 3 : 0);
       var M = new T.Matrix4(), q = new T.Quaternion(), um = new T.Vector3(1, 1, 1), disco = new T.CircleGeometry(1, 24); disco.rotateX(-Math.PI / 2); var aro = new T.RingGeometry(.86, 1, 24); aro.rotateX(-Math.PI / 2);
       [1, 0].forEach(function (nos) {
         var fora = [], gols = [], c = nos ? o.nos : o.eles; L.forEach(function (s, i) { if (!!s.nos === !!nos) (s.gol ? gols : fora).push(i); });
@@ -319,18 +324,22 @@
 
   /* ---------- relevo do mapa de calor ---------- */
   RX.relevo = function (host, hm, o) {
-    o = Object.assign({ yaw: 0, pitch: .82, fov: 22, grama: '#170c0e' }, o); var v = new Vista(host, o), GX = 16, GY = 10, NX = 84, NY = 54, malha, alts;
+    /* relevo baixo, com borda que some na grama; as linhas do campo acompanham o relevo e ficam sempre à vista */
+    o = Object.assign({ yaw: 0, pitch: 1.02, fov: 22, grama: COR.grama, faixa: COR.faixa, alto: 4.5 }, o); var v = new Vista(host, o), GX = 16, GY = 10, NX = 126, NY = 82, grupo;
+    function calor(x, z) { var u = (x + 52.5) / 105 * GX, w = (z + 34) / 68 * GY, s = 0; for (var r = 0; r < GY; r++) for (var k = 0; k < GX; k++) { var q = +hm[r * GX + k]; if (!q) continue; var dx = u - k - .5, dy = w - (GY - 1 - r) - .5; s += q * Math.exp(-(dx * dx + dy * dy) / .95); } return s; }
     function monta() {
-      v.limpa(); v.raiz.add(gramado(v, false, o.grama, '#ffffff'));
-      var g = new T.PlaneGeometry(105, 68, NX, NY); g.rotateX(-Math.PI / 2); var p = g.attributes.position, z = [], mx = 0, i, r, k;
-      for (i = 0; i < p.count; i++) { var u = (p.getX(i) + 52.5) / 105 * GX, w = (p.getZ(i) + 34) / 68 * GY, s = 0; for (r = 0; r < GY; r++) for (k = 0; k < GX; k++) { var q = +hm[r * GX + k]; if (!q) continue; var dx = u - k - .5, dy = w - (GY - 1 - r) - .5; s += q * Math.exp(-(dx * dx + dy * dy) / .95); } z.push(s); mx = Math.max(mx, s); }
-      var pal = [[0, cor(o.grama)], [.3, cor('#7d0c1e')], [.62, cor('#ff2b45')], [1, cor('#ffffff')]], cs = new Float32Array(p.count * 3), c = new T.Color(); alts = [];
-      for (i = 0; i < p.count; i++) { var t = mx ? z[i] / mx : 0; alts.push(t < .05 ? -.4 : .15 + t * 15); p.setY(i, alts[i]); for (k = 1; k < 4; k++) if (t <= pal[k][0]) break; k = Math.min(k, 3); c.copy(pal[k - 1][1]).lerp(pal[k][1], (t - pal[k - 1][0]) / (pal[k][0] - pal[k - 1][0])); c.toArray(cs, i * 3); }
-      g.setAttribute('color', new T.BufferAttribute(cs, 3)); g.computeVertexNormals();
-      malha = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true })); malha.castShadow = malha.receiveShadow = true; v.raiz.add(malha);
-      v.enquadra(cantos(-54, 54, -1, 9, -36, 36));
+      v.limpa(); var campo = gramado(v, false, o.grama, '#ffffff'); v.raiz.add(campo); listras(v, o.faixa, 0); grupo = new T.Group(); v.raiz.add(grupo);
+      var g = new T.PlaneGeometry(105, 68, NX, NY); g.rotateX(-Math.PI / 2); var p = g.attributes.position, z = [], mx = 0, i, k;
+      for (i = 0; i < p.count; i++) { z.push(calor(p.getX(i), p.getZ(i))); mx = Math.max(mx, z[i]); }
+      var pal = [[0, cor('#5c0a18')], [.3, cor('#8f1024')], [.65, cor('#ff2b45')], [1, cor('#ffc9b8')]], cs = new Float32Array(p.count * 4), c = new T.Color();
+      for (i = 0; i < p.count; i++) { var t = mx ? z[i] / mx : 0, a = Math.max(0, Math.min(1, (t - .03) / .2)); p.setY(i, .08 + t * o.alto); for (k = 1; k < 3; k++) if (t <= pal[k][0]) break; c.copy(pal[k - 1][1]).lerp(pal[k][1], (t - pal[k - 1][0]) / (pal[k][0] - pal[k - 1][0])); c.toArray(cs, i * 4); cs[i * 4 + 3] = a * a * (3 - 2 * a) * .95; }
+      g.setAttribute('color', new T.BufferAttribute(cs, 4)); g.computeVertexNormals();
+      grupo.add(new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true, transparent: true, depthWrite: false })));
+      var L = campo.userData.L, P = []; for (i = 0; i < L.length; i += 2) { var n = Math.max(1, Math.ceil(L[i].distanceTo(L[i + 1]) / 1.2)); for (k = 0; k < n; k++) [k, k + 1].forEach(function (m) { var q = L[i].clone().lerp(L[i + 1], m / n); q.y = .16 + (mx ? calor(q.x, q.z) / mx : 0) * o.alto; P.push(q); }); }
+      campo.userData.risco.visible = false; var ls = linhas(P, '#ffffff', .8); ls.material.depthTest = false; ls.renderOrder = 2; grupo.add(ls);
+      v.enquadra(cantos(-54, 54, -1, 3, -36, 36));
     }
-    v.refaz = monta; monta(); v.entrada = function () { v.anima(900, function (t) { malha.scale.y = Math.max(.001, t); }); }; return v;
+    v.refaz = monta; monta(); v.entrada = function () { v.anima(900, function (t) { grupo.scale.y = Math.max(.001, t); }); }; return v;
   };
 
   /* ---------- bolas empilhadas: contagem de gols ---------- */

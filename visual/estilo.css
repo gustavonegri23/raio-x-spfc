@@ -83,7 +83,7 @@ html:not(.tem3d) .so3d{display:none}
 .fig-title{font-size:17px}
 .g3{height:clamp(250px,32vw,360px);margin-top:8px}
 .g3.alto{height:clamp(270px,40vw,440px)}
-#gol3d,#heat3d{background:#120809}
+.g3{background:#120809;--bg:#120809;--ink:#fff;--muted:#d5c7c9}
 .g3-i{font-size:15px;font-weight:600;min-height:1.5em;margin:6px 0 0}
 .tip{border-radius:0}
 
