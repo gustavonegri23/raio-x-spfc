@@ -22,7 +22,7 @@
   function cor(c) { return new T.Color(/^--/.test(c) ? css(c) : c); }
   function mat(c, o) { return new T.MeshLambertMaterial(Object.assign({ color: cor(c) }, o || {})); }
   function ease(t) { return 1 - Math.pow(1 - t, 3); }
-  /* padrão de todas as cenas: grama escura listrada, São Paulo em vermelho, adversário em branco, vista sem nada tapado */
+  /* padrão das cenas (menos o estádio, que tem as cores próprias): grama escura listrada, São Paulo em vermelho, adversário em branco, vista sem nada tapado */
   var COR = RX.COR = { grama: '#21161a', faixa: '#291c20', nos: '#ff2b45', eles: '#ffffff', apagado: '#8d7b7f', grade: '#ffffff' };
   var bufW = 0, bufH = 0;
 
@@ -139,7 +139,7 @@
   function anelPerfil(r0, r1, y0, y1, filas, esp) { var p = [], dr = (r1 - r0) / filas, dy = (y1 - y0) / filas; for (var i = 0; i < filas; i++) { p.push([r0 + dr * i, y0 + dy * i - (i ? 0 : dy)], [r0 + dr * i, y0 + dy * i]); p.push([r0 + dr * (i + 1), y0 + dy * i]); } p.push([r1, y1 - dy - esp], [r0, y0 - dy - esp * .6]); return p.filter(function (q, i) { return !i || q[0] !== p[i - 1][0] || q[1] !== p[i - 1][1]; }); }
   RX.estadio = function (host, o) {
     /* o: jogos:[{pts}], modos:{nome:[{nome, idx:[...]}]}, modo; cores: cheio (ponto), vazio (anel sem ponto), derrota, concreto, vidro */
-    o = Object.assign({ cheio: '#e3001b', vazio: '#d9d2cf', derrota: '#241a1c', concreto: '#efeae7', vidro: '#171012', gramado: COR.grama, pista: '#8f1024', linha: '#ffffff', yaw: 0, pitch: .7, fov: 24, sombra: .32 }, o);
+    o = Object.assign({ cheio: '#e3001b', vazio: '#d9d2cf', derrota: '#241a1c', concreto: '#efeae7', vidro: '#171012', gramado: '#2f8247', pista: '#a8402f', linha: '#ffffff', yaw: 0, pitch: .7, fov: 24, sombra: .32 }, o);
     var v = new Vista(host, o), N = o.jogos.length, S = [], maxG = Math.max.apply(null, Object.keys(o.modos).map(function (k) { return o.modos[k].length; }));
     v.nItens = N; v.placas = true;
     var folga = .07, passo = (Math.PI * 2 - folga * maxG) / N, a = passo * .965, EX = 1.26, R0 = 6.3, RE = 11.7, YT = 3.95;
@@ -153,7 +153,7 @@
       var sh = chaoSombra(70, 70, o.sombra); sh.position.y = -.02; raiz.add(sh);
       /* campo: pista de atletismo, grama listrada e linhas */
       raiz.add(disco(RE - .35, .02, o.vidro), disco(6.25, .05, o.pista), disco(5.3, .08, o.gramado));
-      var W = 3.75, Z = 3.05, claro = mat(o.gramado); claro.color.lerp(new T.Color('#ffffff'), .07);
+      var W = 3.75, Z = 3.05, claro = mat(o.gramado); claro.color.lerp(new T.Color('#ffffff'), .13);
       for (var i = 0; i < 12; i += 2) { var fx = new T.Mesh(new T.PlaneGeometry(W * 2 / 12, Z * 2), claro); fx.rotation.x = -Math.PI / 2; fx.position.set(-W + W * 2 / 12 * (i + .5), .1, 0); fx.receiveShadow = true; raiz.add(fx); }
       var L = [], y = .14; function l(x1, z1, x2, z2) { L.push(new T.Vector3(x1, y, z1), new T.Vector3(x2, y, z2)); }
       function ret(x0, z0, x1, z1) { l(x0, z0, x1, z0); l(x1, z0, x1, z1); l(x1, z1, x0, z1); l(x0, z1, x0, z0); }

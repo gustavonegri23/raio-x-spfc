@@ -4,7 +4,7 @@
 
 - **Mapa de finalizações (2.5):** as colunas altas tapavam umas às outras e o gol. Agora chute sem gol é um disco na grama e gol é uma bola com contorno num pino baixo, os dois maiores conforme o xG. A curva até a rede aparece ao tocar no gol ou com até 8 gols por lado na tela. Câmera mais alta, ataque enquadrado de frente e toque que pega o chute mais próximo.
 - **Mapa de calor da ficha:** relevo mais baixo e visto mais de cima, borda suave e linhas do campo sempre à vista por cima da mancha.
-- **Um padrão só para todas as cenas 3D** (`RX3D.COR` em `visual/cena3d.js`): grama escura listrada, São Paulo em vermelho, adversário em branco, vista de frente e nada tapado. Vale para os estádios (gramado escuro), a trajetória, gols e xG por janela, GPS, notas e quilômetros. As notas usam a escala do mapa de calor, do vinho ao claro. Legendas e textos atualizados; os gráficos 2D de reserva mantêm as cores antigas. `og-card.png` refeito.
+- **Um padrão só para os campos e gráficos 3D** (`RX3D.COR` em `visual/cena3d.js`): grama escura listrada, São Paulo em vermelho, adversário em branco, vista de frente e nada tapado. Vale para a trajetória, gols e xG por janela, GPS, notas e quilômetros. As notas usam a escala do mapa de calor, do vinho ao claro. Legendas e textos atualizados; os gráficos 2D de reserva mantêm as cores antigas. O estádio continua como era.
 - **Gols da ficha do jogador:** mesmo desenho, com o número no lugar da bola.
 
 ## 21/12/2026 · visual novo, em 3D
