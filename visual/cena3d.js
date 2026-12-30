@@ -269,33 +269,48 @@
   }
   RX.campo = function (host, o) {
     /* o.chutes: [{x (0 = linha do gol, em % do campo), y (0 a 100), xg, gol, nos}]; meio: só o ataque do São Paulo */
-    o = Object.assign({ chutes: [], grama: '#170c0e', linha: '#ffffff', nos: '#ff2b45', nosF: '#8c2331', eles: '#ffffff', elesF: '#84797b', esc: 15, fov: 26, luz: 1 }, o);
+    o = Object.assign({ chutes: [], grama: '#21161a', faixa: '#291c20', linha: '#ffffff', nos: '#ff2b45', eles: '#ffffff', fov: 26, luz: 1 }, o);
     var est = function () { return (host.clientWidth || 320) < 620; };
     var v = new Vista(host, Object.assign(o, { yaw: 0, pitch: .75 })), foco = o.meio ? 'nos' : 'tudo', L = [], marcado;
     function pos(s) { var k = s.nos ? 1 : -1; return new T.Vector3(k * (52.5 - Math.min(s.x, 52) * 1.05), 0, k * (Math.max(1, Math.min(99, s.y)) / 100 - .5) * 68); }
-    function alt(s) { return .5 + s.xg * o.esc; }
     function olha() {
-      if (foco === 'tudo') { v.yaw = est() ? -Math.PI / 2 : 0; v.pitch = est() ? .82 : .72; } else { var k = foco === 'nos' ? 1 : -1; v.yaw = -Math.PI / 2 * k + (est() ? 0 : .35 * k); v.pitch = est() ? .62 : .5; }
-      v.enquadra(foco === 'tudo' ? cantos(-54, 54, -1, 2, -36, 36) : o.meio ? (function () { var x0 = 31, zz = 15; L.forEach(function (s) { var p = pos(s); x0 = Math.min(x0, p.x - 3); zz = Math.max(zz, Math.abs(p.z) + 4); }); return cantos(x0, 55, -1, 13, -zz, zz); })() : cantos(foco === 'nos' ? 20 : -55, foco === 'nos' ? 55 : -20, -1, 11, -27, 27));
+      if (foco === 'tudo') { v.yaw = est() ? -Math.PI / 2 : 0; v.pitch = est() ? 1.12 : 1.02; } else { var k = foco === 'nos' ? 1 : -1; v.yaw = -Math.PI / 2 * k; v.pitch = o.meio ? 1 : est() ? 1.12 : .85; }
+      v.enquadra(foco === 'tudo' ? cantos(-54, 54, -1, 2, -36, 36) : o.meio ? (function () { var x0 = 31, zz = 15; L.forEach(function (s) { var p = pos(s); x0 = Math.min(x0, p.x - 3); zz = Math.max(zz, Math.abs(p.z) + 4); }); return cantos(x0, 55, -1, 3, -zz, zz); })() : (function (d) { return cantos(foco === 'nos' ? d : -55, foco === 'nos' ? 55 : -d, -1, 3, -22, 22); })(est() ? 9 : 25));
     }
     function monta() {
-      v.limpa(); v.raiz.add(gramado(v, o.meio, o.grama, o.linha)); L = v.lista || o.chutes; v.nItens = L.length;
-      var g = new T.CylinderGeometry(1, 1, 1, 10), M = new T.Matrix4(), q = new T.Quaternion();
-      [[1, 1, o.nos], [1, 0, o.nosF], [0, 1, o.eles], [0, 0, o.elesF]].forEach(function (t) {
-        var ix = []; L.forEach(function (s, i) { if (!!s.nos === !!t[0] && !!s.gol === !!t[1]) ix.push(i); }); if (!ix.length) return;
-        var im = new T.InstancedMesh(g, mat(t[2]), ix.length); im.castShadow = true; im.receiveShadow = true; im.userData.mapa = ix;
-        ix.forEach(function (i, k) { var s = L[i], p = pos(s), h = alt(s), r = s.gol ? .85 : .5; p.y = h / 2; im.setMatrixAt(k, M.compose(p, q, new T.Vector3(r, h, r))); }); v.raiz.add(im); v.itens.push(im);
-      });
-      var mn = mat(o.nos), me = mat(o.eles);
-      L.forEach(function (s, i) { if (!s.gol) return; var p = pos(s), k = s.nos ? 1 : -1, h = alt(s); p.y = h; var f = new T.Vector3(53.4 * k, 1.2, Math.max(-3, Math.min(3, p.z * .22 + ((i * 7) % 5 - 2) * .5))), c = p.clone().lerp(f, .5); c.y = Math.max(h, 2) + 3 + p.distanceTo(f) * .16;
-        var tb = new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(p, c, f), 18, o.meio ? .16 : .1, 5), s.nos ? mn : me); v.raiz.add(tb);
-        var bo = new T.Mesh(new T.SphereGeometry(o.meio ? 1.15 : .95, 14, 10), s.nos ? mn : me); bo.position.copy(p); bo.castShadow = true; v.raiz.add(bo);
-        if (o.numeros) v.etiqueta(String(s.n), p.clone().add(new T.Vector3(0, 2.6, 0)), 'v3-num'); });
-      marcado = new T.Mesh(new T.TorusGeometry(1.9, .28, 8, 28), new T.MeshBasicMaterial({ color: 0xffd23f })); marcado.rotation.x = Math.PI / 2; marcado.visible = false; v.raiz.add(marcado);
-      olha();
+      v.limpa(); v.raiz.add(gramado(v, o.meio, o.grama, o.linha)); L = v.lista || o.chutes; v.nItens = L.length; plano();
     }
+    /* chute sem gol é um disco deitado na grama (cresce com o xG), gol é uma bola num pino baixo.
+       Nada tapa o que está atrás; a curva até a rede aparece no lance escolhido, com até 8 gols por lado na tela e na ficha do jogador */
+    function raioDe(s) { return .38 + Math.sqrt(s.xg) * 1.75; }
+    function altGol(s) { return 1.3 + s.xg * 2.6; }
+    function curva(s, i) { var k = s.nos ? 1 : -1, p = pos(s), f; p.y = s.gol ? altGol(s) : .3; f = new T.Vector3(53.4 * k, 1.2, Math.max(-3, Math.min(3, p.z * .22 + ((i * 7) % 5 - 2) * .5))); var c = p.clone().lerp(f, .5); c.y = p.y + 1.5 + p.distanceTo(f) * .14; return new T.TubeGeometry(new T.QuadraticBezierCurve3(p, c, f), 24, o.meio ? .09 : .15, 6); }
+    function plano() {
+      for (var n = 0; n < 5; n++) { if (o.meio && n < 3) continue; var fx = new T.Mesh(new T.PlaneGeometry(10.5, 68), new T.MeshLambertMaterial({ color: cor(o.faixa) })); fx.rotation.x = -Math.PI / 2; fx.position.set(-47.25 + n * 21 + 5.25, -.03, 0); fx.receiveShadow = true; v.raiz.add(fx); }
+      var M = new T.Matrix4(), q = new T.Quaternion(), um = new T.Vector3(1, 1, 1), disco = new T.CircleGeometry(1, 24); disco.rotateX(-Math.PI / 2); var aro = new T.RingGeometry(.86, 1, 24); aro.rotateX(-Math.PI / 2);
+      [1, 0].forEach(function (nos) {
+        var fora = [], gols = [], c = nos ? o.nos : o.eles; L.forEach(function (s, i) { if (!!s.nos === !!nos) (s.gol ? gols : fora).push(i); });
+        if (fora.length) [[disco, nos ? .2 : .16, .08], [aro, nos ? .6 : .42, .1]].forEach(function (t) {
+          var im = new T.InstancedMesh(t[0], new T.MeshBasicMaterial({ color: cor(c), transparent: true, opacity: t[1], depthWrite: false }), fora.length);
+          fora.forEach(function (i, k) { var p = pos(L[i]), r = raioDe(L[i]); p.y = t[2]; im.setMatrixAt(k, M.compose(p, q, new T.Vector3(r, 1, r))); }); v.raiz.add(im); });
+        if (gols.length) {
+          var m = mat(c), pino = new T.InstancedMesh(new T.CylinderGeometry(.13, .13, 1, 8), m, gols.length), bola = new T.InstancedMesh(new T.SphereGeometry(1, 20, 14), m, gols.length); bola.castShadow = true;
+          var borda = new T.InstancedMesh(new T.SphereGeometry(1, 20, 14), new T.MeshBasicMaterial({ color: 0x120809, side: T.BackSide }), gols.length); /* contorno escuro separa a bola dos discos */
+          gols.forEach(function (i, k) { var s = L[i], p = pos(s), h = altGol(s), r = .72 + Math.sqrt(s.xg) * .35; p.y = h / 2; pino.setMatrixAt(k, M.compose(p, q, new T.Vector3(1, h, 1))); p.y = h; bola.setMatrixAt(k, M.compose(p, q, um.clone().multiplyScalar(r))); borda.setMatrixAt(k, M.compose(p, q, um.clone().multiplyScalar(r + .28)));
+            if (o.numeros) v.etiqueta(String(s.n), p.clone(), 'v3-num'); }); v.raiz.add(pino, borda, bola);
+          if (o.meio || gols.length <= 8) gols.forEach(function (i) { v.raiz.add(new T.Mesh(curva(L[i], i), m)); });
+        }
+      });
+      marcado = new T.Group(); marcado.visible = false; v.raiz.add(marcado); olha();
+    }
+    /* o toque pega o chute mais perto do dedo; gol tem preferência */
+    v.acha = function (ray, x, y) { var b = -1, d = 24, q = new T.Vector3(), w = host.clientWidth, h = host.clientHeight; L.forEach(function (s, i) { q.copy(pos(s)); if (s.gol) q.y = altGol(s); q.project(v.cam); var e = Math.hypot((q.x + 1) / 2 * w - x, (1 - q.y) / 2 * h - y) - (s.gol ? 5 : 0); if (e < d) { d = e; b = i; } }); return b; };
     v.refaz = monta; monta();
-    v.marca = function (k) { marcado.visible = k >= 0; if (k >= 0) { marcado.position.copy(pos(L[k])); marcado.position.y = .4; } };
+    v.marca = function (k) {
+      marcado.visible = k >= 0; if (k < 0) return;
+      solta(marcado); marcado.clear(); var m = new T.MeshBasicMaterial({ color: 0xffd23f }), a = new T.Mesh(new T.TorusGeometry(raioDe(L[k]) + .5, .2, 8, 32), m); a.rotation.x = Math.PI / 2; a.position.copy(pos(L[k])); a.position.y = .25; marcado.add(a);
+      if (L[k].gol) marcado.add(new T.Mesh(curva(L[k], k), m));
+    };
     v.dados = function (l) { v.lista = l; v.sel = -1; var y = v.yaw, p = v.pitch, a = v.alvo.clone(), r = v.raio, m = v.mexeu; monta(); if (m) { v.yaw = y; v.pitch = p; v.alvo = a; v.raio = r; } v.pinta(); };
     v.foca = function (f) { var y = v.yaw, p = v.pitch, a = v.alvo.clone(), r = v.raio; foco = f; v.mexeu = false; olha(); var y1 = v.yaw, p1 = v.pitch, a1 = v.alvo.clone(), r1 = v.raio; y = y % (Math.PI * 2); if (y1 - y > Math.PI) y += Math.PI * 2; if (y - y1 > Math.PI) y -= Math.PI * 2;
       v.anima(900, function (t) { v.yaw = y + (y1 - y) * t; v.pitch = p + (p1 - p) * t; v.alvo.lerpVectors(a, a1, t); v.raio = r + (r1 - r) * t; }); };

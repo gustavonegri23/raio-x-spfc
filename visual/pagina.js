@@ -60,7 +60,7 @@
   /* chutes no campo inteiro */
   var campo;
   function chutes(l) { var d = l.map(function (s) { return { x: s.x, y: s.y, xg: s.xg, gol: s.t === 'g', nos: s.us === '1', s: s }; }); if (campo) { campo.lista0 = d; campo.dados(d); return; } if (!$('campo3d')) return;
-    campo = RX.campo($('campo3d'), { chutes: d, rotulo: 'Campo em 3D com todas as finalizações: vermelho para o São Paulo, branco para os adversários, altura igual ao xG', info: function (k) { window.RXDESC && RXDESC(k < 0 ? null : campo.lista0[k].s); } }); campo.lista0 = d; }
+    campo = RX.campo($('campo3d'), { chutes: d, rotulo: 'Campo em 3D com todas as finalizações: vermelho para o São Paulo, branco para os adversários; discos são chutes sem gol e bolas em pinos são gols, com tamanho conforme o xG', info: function (k) { window.RXDESC && RXDESC(k < 0 ? null : campo.lista0[k].s); } }); campo.lista0 = d; }
   if (window.RXSH) chutes(RXSH);
   var bf = [].slice.call(document.querySelectorAll('[data-foco]')); bf.forEach(function (b) { b.addEventListener('click', function () { aperta(b, bf); campo && campo.foca(b.dataset.foco); }); });
 
@@ -78,7 +78,7 @@
     if ($('heat3d')) vivos.push(RX.relevo($('heat3d'), d.hm, { rotulo: 'Mapa de calor em relevo de ' + d.nome }));
     if ($('nota3d')) vivos.push(RX.barras($('nota3d'), { cats: cats, cada: 3, cadaM: 6, valores: false, min: 5.5, max: 10, marcas: [6, 7, 8, 9, 10], larg: .8, rel: .66, corBola: '--brand', bolas: d.notas.map(function (r) { return r ? r.gols : 0; }),
       series: [{ vals: d.notas.map(function (r) { return r ? r.nota : null; }), cores: d.notas.map(function (r) { return !r ? '--line' : r.nota >= 7.5 ? '--win' : r.nota >= 7 ? '--ink' : r.nota >= 6.5 ? '--faint' : '--loss'; }) }], rotulo: 'Barras 3D: nota por rodada', info: function (k) { if (k >= 0) $('rinfo').textContent = d.notas[k] ? d.notas[k].txt : (k + 1) + 'ª rodada: sem nota.'; } }));
-    if ($('gol3d') && d.gols.length) vivos.push(RX.campo($('gol3d'), { meio: true, numeros: true, esc: 9, chutes: d.gols, rotulo: 'Meio-campo em 3D com a trajetória de cada gol' }));
+    if ($('gol3d') && d.gols.length) vivos.push(RX.campo($('gol3d'), { meio: true, numeros: true, chutes: d.gols, rotulo: 'Meio-campo em 3D com a trajetória de cada gol' }));
     if ($('km3d')) vivos.push(RX.barras($('km3d'), { cats: cats, cada: 3, cadaM: 6, valores: false, max: 13, marcas: [4, 8, 12], larg: .8, rel: .62, series: [{ vals: d.km.map(function (r) { return r ? r.km : null; }), cores: d.km.map(function (r) { return r && r.cheio ? '--brand' : '--faint'; }) }], rotulo: 'Barras 3D: quilômetros por jogo', info: function (k) { if (k >= 0) $('ginfo').textContent = d.km[k] ? d.km[k].txt : (k + 1) + 'ª rodada: sem rastreamento.'; } }));
   }
   /* a letra e as cenas mudam a altura da página: refaz o salto para a seção do link */

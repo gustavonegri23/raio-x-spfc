@@ -1,5 +1,10 @@
 # Changelog
 
+## 30/12/2026 · campo 3D mais fácil de ler
+
+- **Mapa de finalizações (2.5):** as colunas altas tapavam umas às outras e o gol. Agora chute sem gol é um disco na grama e gol é uma bola com contorno num pino baixo, os dois maiores conforme o xG. A curva até a rede aparece ao tocar no gol ou com até 8 gols por lado na tela. Câmera mais alta, ataque enquadrado de frente e toque que pega o chute mais próximo.
+- **Gols da ficha do jogador:** mesmo desenho, com o número no lugar da bola.
+
 ## 21/12/2026 · visual novo, em 3D
 
 - **Estádio inspirado no Morumbi:** arquibancada contínua em três anéis, casca de concreto com faixa escura e pilares, refletores, pista de atletismo e gramado listrado. Cada setor é um jogo e cada anel vermelho, um ponto; empate deixa dois anéis em concreto e derrota apaga o setor. Vale para a capa, os 60 jogos, os cards e a imagem de prévia.

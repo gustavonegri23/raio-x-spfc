@@ -91,7 +91,7 @@ html:not(.tem3d) .so3d{display:none}
 .sangra{background:var(--fx,#d4001a);color:#fff;box-shadow:0 0 0 100vmax var(--fx,#d4001a);clip-path:inset(0 -100vmax);padding-block:26px 30px;margin-block:26px}
 #est60{height:clamp(320px,46vw,560px)}
 .campo-w{--fx:#120809}
-#campo3d{height:clamp(420px,52vw,620px)}
+#campo3d{height:clamp(460px,52vw,640px)}
 .campo-w .modos{margin-bottom:6px}.campo-w .shot-detail{background:none;border:0;padding:6px 0 0;color:#e8dcdd;font-size:15px}.campo-w .shot-detail b{color:#fff}
 .dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:14px}
 .dupla h4{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px}.dupla h4 i{width:14px;height:14px;display:inline-block}
